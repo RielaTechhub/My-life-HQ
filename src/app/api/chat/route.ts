@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   const { text, allowed } = await buildContext(await today());
 
   const result = streamText({
-    model: process.env.AI_MODEL || "anthropic/claude-sonnet-5.5",
+    model: process.env.AI_MODEL || "openai/gpt-oss-120b",
     system: systemPrompt(mode, text, allowed),
     messages: await convertToModelMessages(messages),
   });

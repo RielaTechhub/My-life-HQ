@@ -25,7 +25,7 @@ Next.js (App Router) on Vercel, Neon Postgres, AI SDK with Vercel AI Gateway.
 | `DATABASE_URL` | Neon Postgres connection string |
 | `SESSION_SECRET` | Random string used to sign the sign-in cookie |
 | `OWNER_PASSWORD` | Initial password (you can change it in Settings) |
-| `AI_MODEL` | Optional. AI Gateway model id, default `anthropic/claude-sonnet-5.5` |
+| `AI_MODEL` | Optional. AI Gateway model id, default `openai/gpt-oss-120b` (free tier). Set e.g. `anthropic/claude-sonnet-5.5` once AI Gateway has credit |
 
 The database schema is in `db/schema.sql`.
 
