@@ -1,4 +1,5 @@
-import { q, getSetting } from "./db";
+import { q } from "./db";
+import { getUserSetting, uid } from "./auth";
 import { goals, habits, lifeVision, metrics, missedTasks, todaysTasks } from "./data";
 import { addDays } from "./dates";
 
@@ -6,7 +7,7 @@ export type AiAccess = { tasks: boolean; goals: boolean; habits: boolean; though
 export const DEFAULT_ACCESS: AiAccess = { tasks: true, goals: true, habits: true, thoughts: false, reviews: false };
 
 export async function getAiAccess() {
-  return { ...DEFAULT_ACCESS, ...(await getSetting<Partial<AiAccess>>("ai_access", {})) };
+  return { ...DEFAULT_ACCESS, ...(await getUserSetting<Partial<AiAccess>>("ai_access", {})) };
 }
 
 /** Builds the context the companion may see, limited to the areas the owner allowed. */
@@ -31,13 +32,13 @@ export async function buildContext(day: string) {
     parts.push("HABITS (days done in last 7):\n" + (h.map((x) => `- ${x.name}: ${x.days.length}/7`).join("\n") || "(none)"));
   }
   if (access.thoughts) {
-    const t = await q<{ content: string; category: string }>("SELECT content, category FROM thoughts WHERE NOT archived ORDER BY created_at DESC LIMIT 15");
+    const t = await q<{ content: string; category: string }>("SELECT content, category FROM thoughts WHERE NOT archived AND user_id = $1 ORDER BY created_at DESC LIMIT 15", [await uid()]);
     parts.push("RECENT CAPTURED THOUGHTS:\n" + (t.map((x) => `- (${x.category}) ${x.content.slice(0, 300)}`).join("\n") || "(none)"));
   }
   if (access.reviews) {
     const r = await q<{ day: string; wins: string | null; lesson: string | null; missed_notes: string | null }>(
-      "SELECT day::text, wins, lesson, missed_notes FROM daily_reviews WHERE day >= $1 ORDER BY day DESC",
-      [addDays(day, -6)],
+      "SELECT day::text, wins, lesson, missed_notes FROM daily_reviews WHERE day >= $1 AND user_id = $2 ORDER BY day DESC",
+      [addDays(day, -6), await uid()],
     );
     parts.push("RECENT DAILY REVIEWS:\n" + (r.map((x) => `- ${x.day}: wins: ${x.wins ?? "-"}; lesson: ${x.lesson ?? "-"}; missed: ${x.missed_notes ?? "-"}`).join("\n") || "(none)"));
   }
@@ -54,8 +55,8 @@ export const MODES = {
 
 export type Mode = keyof typeof MODES;
 
-export function systemPrompt(mode: Mode, context: string, allowed: string[]) {
-  return `You are the AI companion inside "My Life HQ", a private personal growth and life management app used by one person (the owner). The owner works a full-time 9 to 5 job, so suggestions must be small, realistic and fit around work, rest and responsibilities.
+export function systemPrompt(mode: Mode, context: string, allowed: string[], person: { name: string | null; isOwner: boolean } = { name: null, isOwner: true }) {
+  return `You are the AI companion inside "My Life HQ", a private personal growth and life management app. You are talking with one member (called "the owner" below)${person.name ? `, whose name is ${person.name}` : ""}. Each member's data is private to them. ${person.isOwner ? "The owner works a full-time 9 to 5 job, so suggestions must be small, realistic and fit around work, rest and responsibilities." : "Suggestions must be small, realistic and fit around the owner's work, rest and responsibilities."}
 
 The app organises growth around six pillars: spiritual, intellectual, physical health & wellness, professional, financial and personal development.
 

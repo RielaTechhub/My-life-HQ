@@ -2,6 +2,7 @@ import { reviewMissedTask, saveDailyReview } from "../actions";
 import { doneToday, metrics, missedTasks } from "@/lib/data";
 import { addDays, getTimeZone, prettyDate, today } from "@/lib/dates";
 import { q } from "@/lib/db";
+import { uid } from "@/lib/auth";
 import { Notice, PageHeader, PillarChip, Stat } from "@/components/ui";
 
 export const metadata = { title: "Review · My Life HQ" };
@@ -12,12 +13,13 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
   const sp = await searchParams;
   const day = await today();
   const tz = await getTimeZone();
+  const u = await uid();
   const [missed, done, m, past, stalled] = await Promise.all([
     missedTasks(day),
     doneToday(day, tz),
     metrics(day),
-    q<DailyReview>("SELECT day::text, morning_intention, wins, lesson, missed_notes, tomorrow FROM daily_reviews WHERE day >= $1 ORDER BY day DESC", [addDays(day, -13)]),
-    q<{ id: number; title: string; postpone_count: number }>("SELECT id, title, postpone_count FROM tasks WHERE status = 'open' AND postpone_count >= 2 ORDER BY postpone_count DESC LIMIT 5"),
+    q<DailyReview>("SELECT day::text, morning_intention, wins, lesson, missed_notes, tomorrow FROM daily_reviews WHERE day >= $1 AND user_id = $2 ORDER BY day DESC", [addDays(day, -13), u]),
+    q<{ id: number; title: string; postpone_count: number }>("SELECT id, title, postpone_count FROM tasks WHERE status = 'open' AND postpone_count >= 2 AND user_id = $1 ORDER BY postpone_count DESC LIMIT 5", [u]),
   ]);
   const todayReview = past.find((r) => r.day === day);
 

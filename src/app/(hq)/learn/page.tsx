@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { q } from "@/lib/db";
+import { uid } from "@/lib/auth";
 import { today } from "@/lib/dates";
 import { CATEGORIES, LESSONS, allQuestions, factsFor, lessonFor, wordFor, wordsSoFar, type QuizItem } from "@/lib/learning";
 import { ListenButton } from "@/components/listen-button";
@@ -25,7 +26,8 @@ export default async function Learn() {
   ];
   const [stats] = await q<{ n: number; avg: number | null; best: number | null; week: number }>(
     `SELECT count(*)::int AS n, round(avg(score * 100.0 / total))::int AS avg, max(round(score * 100.0 / total))::int AS best,
-       count(*) FILTER (WHERE taken_at > now() - interval '7 days')::int AS week FROM quiz_results`,
+       count(*) FILTER (WHERE taken_at > now() - interval '7 days')::int AS week FROM quiz_results WHERE user_id = $1`,
+    [await uid()],
   );
   const recentWords = wordsSoFar(day, 10).slice(1);
 

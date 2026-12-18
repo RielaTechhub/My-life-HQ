@@ -14,3 +14,4 @@ CREATE INDEX thoughts_search ON thoughts USING gin (to_tsvector('english', conte
 ALTER TABLE goals ADD COLUMN IF NOT EXISTS vision text;
 -- 2026-12-18: learning studio quiz scores
 CREATE TABLE IF NOT EXISTS quiz_results (id serial PRIMARY KEY, kind text NOT NULL, score int NOT NULL, total int NOT NULL, taken_at timestamptz NOT NULL DEFAULT now());
+-- 2026-12-18: multi-user accounts, see db/migrations/2026-12-18-accounts.sql

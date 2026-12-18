@@ -1,10 +1,12 @@
 import { PILLARS } from "@/lib/pillars";
 import { LoginForm } from "./form";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { getSetting } from "@/lib/db";
 
 export const metadata = { title: "Sign in · My Life HQ" };
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  const [signupsOpen, invite] = await Promise.all([getSetting<boolean>("signups_open", true), getSetting<string>("invite_code", "")]);
   return (
     <main className="relative flex flex-1 items-center justify-center px-4 py-10">
       <div className="absolute right-4 top-4"><ThemeToggle /></div>
@@ -29,10 +31,10 @@ export default function LoginPage() {
           </div>
         </section>
         <section className="flex flex-col justify-center p-8 sm:p-10">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent)]">Private · owner only</p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold">Welcome back</h2>
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent)]">Private · your own space</p>
+          <h2 className="mt-2 font-serif text-3xl font-semibold">Welcome to My Life HQ</h2>
           <p className="mt-2 muted">Keep your promises to yourself, recover when life interrupts, and turn what you learn into how you live.</p>
-          <LoginForm />
+          <LoginForm signupsOpen={signupsOpen} needsCode={!!invite} />
         </section>
       </div>
     </main>

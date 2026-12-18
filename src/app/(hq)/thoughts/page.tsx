@@ -2,6 +2,7 @@ import Link from "next/link";
 import { captureThought, deleteThought, flagThought, thoughtToTask, updateThought } from "../actions";
 import type { Thought } from "@/lib/data";
 import { q } from "@/lib/db";
+import { uid } from "@/lib/auth";
 import { THOUGHT_CATEGORIES } from "@/lib/pillars";
 import { Empty, Notice, PageHeader } from "@/components/ui";
 
@@ -18,8 +19,9 @@ export default async function Thoughts({ searchParams }: PageProps<"/thoughts">)
        AND ($2 = '' OR category = $2)
        AND archived = ($3 = 'archived')
        AND ($3 <> 'favourites' OR favourite)
+       AND user_id = $4
      ORDER BY favourite DESC, created_at DESC LIMIT 200`,
-    [search, category, view],
+    [search, category, view, await uid()],
   );
   const link = (p: Record<string, string>) => {
     const u = new URLSearchParams({ ...(search ? { q: search } : {}), ...(category ? { category } : {}), ...(view !== "all" ? { view } : {}), ...p });

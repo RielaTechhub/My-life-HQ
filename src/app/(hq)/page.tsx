@@ -4,6 +4,7 @@ import { doneToday, goals, habits, lifeVision, metrics, missedTasks, todaysTasks
 import { LearnToday, VisionCard, WordForToday } from "@/components/inspiration";
 import { getTimeZone, greeting, prettyDate, today } from "@/lib/dates";
 import { q } from "@/lib/db";
+import { currentUser, uid } from "@/lib/auth";
 import { PILLARS } from "@/lib/pillars";
 import { challengeFor } from "@/lib/prompts";
 import { TaskItem } from "@/components/task-item";
@@ -15,6 +16,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
   const sp = await searchParams;
   const day = await today();
   const tz = await getTimeZone();
+  const me = await currentUser();
   const [tasks, missed, done, goalList, habitList, m, hello, [review], vision] = await Promise.all([
     todaysTasks(day),
     missedTasks(day),
@@ -23,7 +25,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
     habits(day),
     metrics(day),
     greeting(),
-    q<{ morning_intention: string | null }>("SELECT morning_intention FROM daily_reviews WHERE day = $1", [day]),
+    q<{ morning_intention: string | null }>("SELECT morning_intention FROM daily_reviews WHERE day = $1 AND user_id = $2", [day, await uid()]),
     lifeVision(),
   ]);
   const majors = tasks.filter((t) => t.priority === "major");
@@ -37,7 +39,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
         <div className="relative z-[1] grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#f7f1ea]/75">{prettyDate(day)}</p>
-            <h1 className="mt-1 font-serif text-4xl font-semibold sm:text-5xl">{hello}.</h1>
+            <h1 className="mt-1 font-serif text-4xl font-semibold sm:text-5xl">{hello}{me.name && me.name !== "Owner" ? `, ${me.name.split(" ")[0]}` : ""}.</h1>
             <ul className="mt-4 space-y-1.5 text-[0.95rem] text-[#f7f1ea]/95">
               <li>
                 {majors.length === 0

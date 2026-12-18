@@ -10,22 +10,27 @@ function key() {
   return new TextEncoder().encode(secret);
 }
 
-export async function createSessionToken() {
-  return new SignJWT({ role: "owner" })
+export async function createSessionToken(userId: number) {
+  return new SignJWT({ uid: userId })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(`${MAX_AGE_DAYS}d`)
     .sign(key());
 }
 
-export async function verifySessionToken(token: string | undefined) {
-  if (!token) return false;
+/** The signed-in user's id, or null. */
+export async function sessionUserId(token: string | undefined) {
+  if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, key());
-    return payload.role === "owner";
+    return typeof payload.uid === "number" ? payload.uid : null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+export async function verifySessionToken(token: string | undefined) {
+  return (await sessionUserId(token)) !== null;
 }
 
 export const sessionMaxAge = MAX_AGE_DAYS * 24 * 60 * 60;

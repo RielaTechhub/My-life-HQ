@@ -1,4 +1,5 @@
-import { getSetting, q } from "./db";
+import { q } from "./db";
+import { getUserSetting, uid } from "./auth";
 import { addDays } from "./dates";
 
 export type Task = {
@@ -34,8 +35,13 @@ export type Goal = {
 const TASK_COLS = `t.id, t.title, t.notes, t.pillar, t.goal_id, g.title AS goal_title, t.parent_id, t.due_date::text AS due_date,
   t.start_time, t.duration_min, t.next_action, t.priority, t.status, t.postpone_count`;
 
-export function tasksWhere(where: string, params: unknown[], order = "t.due_date NULLS LAST, t.priority, t.start_time NULLS LAST, t.id") {
-  return q<Task>(`SELECT ${TASK_COLS} FROM tasks t LEFT JOIN goals g ON g.id = t.goal_id WHERE ${where} ORDER BY ${order}`, params);
+/** Tasks of the signed-in user. The user id is always the last parameter. */
+export async function tasksWhere(where: string, params: unknown[], order = "t.due_date NULLS LAST, t.priority, t.start_time NULLS LAST, t.id") {
+  const u = await uid();
+  return q<Task>(
+    `SELECT ${TASK_COLS} FROM tasks t LEFT JOIN goals g ON g.id = t.goal_id WHERE t.user_id = $${params.length + 1} AND (${where}) ORDER BY ${order}`,
+    [...params, u],
+  );
 }
 
 export function todaysTasks(day: string) {
@@ -55,27 +61,29 @@ export async function getTask(id: number) {
   return rows[0];
 }
 
-export function goals(status = "active") {
+export async function goals(status = "active") {
+  const u = await uid();
   return q<Goal>(
     `SELECT g.id, g.title, g.description, g.vision, g.pillar, g.horizon, g.target_date::text AS target_date, g.status,
        count(t.id) FILTER (WHERE t.status = 'open')::int AS open_tasks,
        count(t.id) FILTER (WHERE t.status = 'done')::int AS done_tasks
      FROM goals g LEFT JOIN tasks t ON t.goal_id = g.id
-     WHERE g.status = $1 GROUP BY g.id
+     WHERE g.status = $1 AND g.user_id = $2 GROUP BY g.id
      ORDER BY array_position(ARRAY['long-term','annual','quarterly','monthly','weekly','daily'], g.horizon), g.target_date NULLS LAST, g.id`,
-    [status],
+    [status, u],
   );
 }
 
 export type Habit = { id: number; name: string; pillar: string | null; active: boolean; days: string[] };
 
 export async function habits(from: string, includeInactive = false) {
+  const u = await uid();
   return q<Habit>(
     `SELECT h.id, h.name, h.pillar, h.active,
        coalesce(array_agg(l.day::text ORDER BY l.day) FILTER (WHERE l.day IS NOT NULL), '{}') AS days
      FROM habits h LEFT JOIN habit_logs l ON l.habit_id = h.id AND l.day >= $1
-     WHERE ($2 OR h.active) GROUP BY h.id ORDER BY h.active DESC, h.id`,
-    [from, includeInactive],
+     WHERE ($2 OR h.active) AND h.user_id = $3 GROUP BY h.id ORDER BY h.active DESC, h.id`,
+    [from, includeInactive, u],
   );
 }
 
@@ -91,23 +99,24 @@ export type Metrics = {
 /** The blueprint's "is it helping" measures, over the last 7 days (pillar balance over 30). */
 export async function metrics(day: string): Promise<Metrics> {
   const from = addDays(day, -6);
+  const u = await uid();
   const [ft] = await q<{ done: number; cancelled: number; missed: number }>(
     `SELECT
        count(*) FILTER (WHERE status = 'done' AND completed_at::date >= $1)::int AS done,
        count(*) FILTER (WHERE status = 'cancelled' AND id IN (SELECT task_id FROM task_reviews WHERE created_at::date >= $1))::int AS cancelled,
        count(*) FILTER (WHERE status = 'open' AND due_date >= $1 AND due_date < $2)::int AS missed
-     FROM tasks`,
-    [from, day],
+     FROM tasks WHERE user_id = $3`,
+    [from, day, u],
   );
-  const [rv] = await q<{ reviewed: number }>("SELECT count(DISTINCT task_id)::int AS reviewed FROM task_reviews WHERE created_at::date >= $1", [from]);
+  const [rv] = await q<{ reviewed: number }>("SELECT count(DISTINCT r.task_id)::int AS reviewed FROM task_reviews r JOIN tasks t ON t.id = r.task_id WHERE r.created_at::date >= $1 AND t.user_id = $2", [from, u]);
   const [hb] = await q<{ logs: number; habits: number }>(
-    `SELECT (SELECT count(*) FROM habit_logs l JOIN habits h ON h.id = l.habit_id WHERE h.active AND l.day >= $1)::int AS logs,
-            (SELECT count(*) FROM habits WHERE active)::int AS habits`,
-    [from],
+    `SELECT (SELECT count(*) FROM habit_logs l JOIN habits h ON h.id = l.habit_id WHERE h.active AND l.day >= $1 AND h.user_id = $2)::int AS logs,
+            (SELECT count(*) FROM habits WHERE active AND user_id = $2)::int AS habits`,
+    [from, u],
   );
   const pillarRows = await q<{ pillar: string; n: number }>(
-    "SELECT coalesce(pillar,'none') AS pillar, count(*)::int AS n FROM tasks WHERE status = 'done' AND completed_at::date >= $1 GROUP BY 1",
-    [addDays(day, -29)],
+    "SELECT coalesce(pillar,'none') AS pillar, count(*)::int AS n FROM tasks WHERE status = 'done' AND completed_at::date >= $1 AND user_id = $2 GROUP BY 1",
+    [addDays(day, -29), u],
   );
   const planned = ft.done + ft.cancelled + ft.missed + rv.reviewed;
   return {
@@ -132,5 +141,5 @@ export type Thought = {
 
 /** The owner's overall life vision: where they want to be. */
 export async function lifeVision() {
-  return getSetting<string>("life_vision", "");
+  return getUserSetting<string>("life_vision", "");
 }
