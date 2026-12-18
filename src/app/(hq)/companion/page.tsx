@@ -20,7 +20,7 @@ export default async function Companion({ searchParams }: PageProps<"/companion"
       <p className="-mt-3 mb-4 text-xs muted">
         Can see: {allowed.length ? allowed.join(", ") : "nothing"}. <Link href="/settings" className="underline">Change</Link>. Conversations aren&apos;t saved.
       </p>
-      <Chat initialInput={ask} />
+      <Chat initialInput={ask} initialMode={typeof sp.mode === "string" ? sp.mode : undefined} />
     </div>
   );
 }

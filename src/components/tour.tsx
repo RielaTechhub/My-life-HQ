@@ -38,6 +38,11 @@ const STEPS: Step[] = [
     tip: "The number on this tab shows how many tasks need your decision.",
   },
   {
+    target: "learn", icon: "❖", title: "Learn: grow your mind",
+    body: "Every day you get a new word with its meaning, a short lesson, and things worth knowing about science, history, politics, money, society and more. Then test yourself with quizzes. Your scores are saved.",
+    tip: "Try today's quiz: it only takes two minutes.",
+  },
+  {
     target: "thoughts", icon: "✎", title: "Thoughts: clear your mind",
     body: "Jot down ideas, worries and insights the moment they come. Sort them later, flag the important ones, or turn one into a task with one tap.",
   },

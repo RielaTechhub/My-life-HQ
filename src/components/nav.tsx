@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/goals", tour: "goals", label: "Goals", icon: "◎" },
   { href: "/habits", tour: "habits", label: "Habits", icon: "✦" },
   { href: "/review", tour: "review", label: "Review", icon: "↺" },
+  { href: "/learn", tour: "learn", label: "Learn", icon: "❖" },
   { href: "/thoughts", tour: "thoughts", label: "Thoughts", icon: "✎" },
   { href: "/companion", tour: "companion", label: "Companion", icon: "✧" },
 ];

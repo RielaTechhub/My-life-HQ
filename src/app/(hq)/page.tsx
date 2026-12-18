@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { captureThought, createTask, saveDailyReview, toggleHabit } from "./actions";
 import { doneToday, goals, habits, lifeVision, metrics, missedTasks, todaysTasks } from "@/lib/data";
-import { VisionCard, WordForToday } from "@/components/inspiration";
+import { LearnToday, VisionCard, WordForToday } from "@/components/inspiration";
 import { getTimeZone, greeting, prettyDate, today } from "@/lib/dates";
 import { q } from "@/lib/db";
 import { PILLARS } from "@/lib/pillars";
@@ -109,6 +109,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
 
         <div className="space-y-6">
           <WordForToday day={day} />
+          <LearnToday day={day} />
 
           <section className="card">
             <SectionTitle icon="✎" color="var(--tone-3)">Quick capture</SectionTitle>

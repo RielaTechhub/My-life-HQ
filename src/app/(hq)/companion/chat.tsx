@@ -18,8 +18,8 @@ const STARTERS: Record<string, string[]> = {
   accountability: ["Look at today's plan. Is it realistic?", "Why do I keep postponing things? Look at my missed tasks."],
 };
 
-export function Chat({ initialInput = "" }: { initialInput?: string }) {
-  const [mode, setMode] = useState<(typeof MODES)[number]["id"]>("companion");
+export function Chat({ initialInput = "", initialMode = "companion" }: { initialInput?: string; initialMode?: string }) {
+  const [mode, setMode] = useState<(typeof MODES)[number]["id"]>(MODES.find((m) => m.id === initialMode)?.id ?? "companion");
   const { messages, sendMessage, status, error, setMessages, stop } = useChat();
   const [input, setInput] = useState(initialInput);
   const busy = status === "submitted" || status === "streaming";

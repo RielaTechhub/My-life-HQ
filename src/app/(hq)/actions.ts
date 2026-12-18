@@ -309,3 +309,9 @@ export async function changePassword(f: FormData) {
   await setSetting("password_hash", hashPassword(next));
   redirect("/settings?notice=" + encodeURIComponent("Password changed."));
 }
+
+export async function saveQuizResult(kind: string, score: number, total: number) {
+  if (!Number.isInteger(score) || !Number.isInteger(total) || total <= 0 || total > 100 || score < 0 || score > total) return;
+  await q("INSERT INTO quiz_results (kind, score, total) VALUES ($1,$2,$3)", [kind.slice(0, 40), score, total]);
+  revalidatePath("/learn");
+}

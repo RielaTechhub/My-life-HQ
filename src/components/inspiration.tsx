@@ -2,6 +2,7 @@ import Link from "next/link";
 import { saveLifeVision } from "@/app/(hq)/actions";
 import type { Goal } from "@/lib/data";
 import { quoteFor, verseFor } from "@/lib/inspiration";
+import { lessonFor, wordFor } from "@/lib/learning";
 import { pillar } from "@/lib/pillars";
 import { ListenButton } from "./listen-button";
 import { SectionTitle } from "./ui";
@@ -90,6 +91,24 @@ export function WordForToday({ day }: { day: string }) {
         <p className="mt-2 text-xs muted">Read the whole passage: {verse.read}</p>
         <Link href={`/companion?ask=${encodeURIComponent(ask)}`} className="btn btn-primary btn-sm mt-3 inline-flex">✧ Study deeper with your companion</Link>
       </div>
+    </section>
+  );
+}
+
+/** Word of the day and today's lesson title, linking to the Learn page. */
+export function LearnToday({ day }: { day: string }) {
+  const word = wordFor(day);
+  const lesson = lessonFor(day);
+  return (
+    <section className="card">
+      <SectionTitle icon="❖" color="var(--tone-2)" aside={<Link href="/learn" className="text-sm font-semibold text-[var(--accent)] hover:underline">Open</Link>}>Learn today</SectionTitle>
+      <div className="mt-3 rounded-2xl bg-[var(--accent-soft)] px-4 py-3">
+        <div className="text-xs font-semibold uppercase tracking-wider muted">Word of the day</div>
+        <div className="mt-1"><span className="font-serif text-2xl font-semibold">{word.word}</span> <span className="text-sm muted">({word.pos})</span></div>
+        <p className="mt-1 text-sm">{word.meaning}</p>
+      </div>
+      <p className="mt-3 text-sm"><b>Lesson:</b> {lesson.title} <span className="muted">· {lesson.category}</span></p>
+      <Link href="/learn" className="btn btn-sm mt-3 inline-flex">Read the lesson and take today&apos;s quiz →</Link>
     </section>
   );
 }
