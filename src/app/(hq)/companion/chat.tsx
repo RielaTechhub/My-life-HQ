@@ -18,10 +18,10 @@ const STARTERS: Record<string, string[]> = {
   accountability: ["Look at today's plan. Is it realistic?", "Why do I keep postponing things? Look at my missed tasks."],
 };
 
-export function Chat() {
+export function Chat({ initialInput = "" }: { initialInput?: string }) {
   const [mode, setMode] = useState<(typeof MODES)[number]["id"]>("companion");
   const { messages, sendMessage, status, error, setMessages, stop } = useChat();
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(initialInput);
   const busy = status === "submitted" || status === "streaming";
 
   // Voice: read answers aloud and talk instead of typing.

@@ -16,7 +16,7 @@ type Step = { target?: string; icon: string; title: string; body: string; tip?: 
 const STEPS: Step[] = [
   {
     target: "today", icon: "☀", title: "Today: your home base",
-    body: "Each morning starts here. You'll see your top priorities, how much of today is done, today's challenge and how balanced your week is across the six pillars.",
+    body: "Each morning starts here. You'll see where you're heading (your vision), your top priorities, a quote of the day, a Bible verse with its meaning and a study question, and how balanced your week is across the six pillars.",
     tip: "Pick no more than 3 major priorities a day. Focus beats a long list.",
   },
   {
@@ -26,7 +26,7 @@ const STEPS: Step[] = [
   },
   {
     target: "goals", icon: "◎", title: "Goals: where you're heading",
-    body: "Set goals from long-term down to this week, across Spiritual, Intellectual, Health, Professional, Financial and Personal growth. Link tasks to a goal to see real progress.",
+    body: "Write your life vision, then set goals from long-term down to this week across the six pillars. For each goal, describe where you want to be when it's achieved. You'll be reminded of it every day.",
   },
   {
     target: "habits", icon: "✦", title: "Habits: small daily wins",

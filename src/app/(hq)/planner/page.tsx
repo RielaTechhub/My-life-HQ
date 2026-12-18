@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createTask } from "../actions";
-import { goals, tasksWhere } from "@/lib/data";
+import { goals, lifeVision, tasksWhere } from "@/lib/data";
+import { VisionStrip } from "@/components/inspiration";
 import { addDays, prettyDate, today } from "@/lib/dates";
 import { PILLARS } from "@/lib/pillars";
 import { TaskItem } from "@/components/task-item";
@@ -14,11 +15,12 @@ export default async function Planner({ searchParams }: PageProps<"/planner">) {
   const day = await today();
   const pillar = typeof sp.pillar === "string" ? sp.pillar : null;
   const pf = "($2::text IS NULL OR t.pillar = $2)";
-  const [upcoming, someday, recent, goalList] = await Promise.all([
+  const [upcoming, someday, recent, goalList, vision] = await Promise.all([
     tasksWhere(`t.status = 'open' AND t.due_date >= $1 AND ${pf}`, [day, pillar]),
     tasksWhere(`t.status = 'open' AND t.due_date IS NULL AND ${pf} AND $1::date IS NOT NULL`, [day, pillar], "t.created_at DESC"),
     tasksWhere(`t.status IN ('done','cancelled') AND coalesce(t.completed_at, t.created_at) > now() - interval '7 days' AND ${pf} AND $1::date IS NOT NULL`, [day, pillar], "coalesce(t.completed_at, t.created_at) DESC"),
     goals(),
+    lifeVision(),
   ]);
   const byDay = new Map<string, typeof upcoming>();
   for (const t of upcoming) byDay.set(t.due_date!, [...(byDay.get(t.due_date!) ?? []), t]);
@@ -26,6 +28,7 @@ export default async function Planner({ searchParams }: PageProps<"/planner">) {
   return (
     <div className="space-y-6">
       <PageHeader icon="◷" title="Planner" subtitle="Break goals into small, dated actions with realistic durations." />
+      <VisionStrip vision={vision} />
       <Notice text={sp.notice} />
       <div className="flex flex-wrap gap-1 text-sm">
         <Link href="/planner" className={`chip ${!pillar ? "!text-[var(--foreground)] !border-[var(--foreground)]" : ""}`}>All pillars</Link>

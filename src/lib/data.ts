@@ -1,4 +1,4 @@
-import { q } from "./db";
+import { getSetting, q } from "./db";
 import { addDays } from "./dates";
 
 export type Task = {
@@ -22,6 +22,7 @@ export type Goal = {
   id: number;
   title: string;
   description: string | null;
+  vision: string | null;
   pillar: string;
   horizon: string;
   target_date: string | null;
@@ -56,7 +57,7 @@ export async function getTask(id: number) {
 
 export function goals(status = "active") {
   return q<Goal>(
-    `SELECT g.id, g.title, g.description, g.pillar, g.horizon, g.target_date::text AS target_date, g.status,
+    `SELECT g.id, g.title, g.description, g.vision, g.pillar, g.horizon, g.target_date::text AS target_date, g.status,
        count(t.id) FILTER (WHERE t.status = 'open')::int AS open_tasks,
        count(t.id) FILTER (WHERE t.status = 'done')::int AS done_tasks
      FROM goals g LEFT JOIN tasks t ON t.goal_id = g.id
@@ -128,3 +129,8 @@ export type Thought = {
   archived: boolean;
   created_at: string;
 };
+
+/** The owner's overall life vision: where they want to be. */
+export async function lifeVision() {
+  return getSetting<string>("life_vision", "");
+}

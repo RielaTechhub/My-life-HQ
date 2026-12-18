@@ -142,8 +142,8 @@ export async function createGoal(f: FormData) {
   const pillar = str(f, "pillar");
   if (!title || !pillar) return;
   await q(
-    "INSERT INTO goals (title, description, pillar, horizon, target_date) VALUES ($1,$2,$3,$4,$5)",
-    [title, str(f, "description"), pillar, str(f, "horizon") ?? "monthly", str(f, "target_date")],
+    "INSERT INTO goals (title, description, pillar, horizon, target_date, vision) VALUES ($1,$2,$3,$4,$5,$6)",
+    [title, str(f, "description"), pillar, str(f, "horizon") ?? "monthly", str(f, "target_date"), str(f, "vision")],
   );
   refresh();
 }
@@ -152,8 +152,8 @@ export async function updateGoal(f: FormData) {
   const id = num(f, "id");
   if (!id) return;
   await q(
-    "UPDATE goals SET title = coalesce($2,title), description = $3, pillar = coalesce($4,pillar), horizon = coalesce($5,horizon), target_date = $6 WHERE id = $1",
-    [id, str(f, "title"), str(f, "description"), str(f, "pillar"), str(f, "horizon"), str(f, "target_date")],
+    "UPDATE goals SET title = coalesce($2,title), description = $3, pillar = coalesce($4,pillar), horizon = coalesce($5,horizon), target_date = $6, vision = $7 WHERE id = $1",
+    [id, str(f, "title"), str(f, "description"), str(f, "pillar"), str(f, "horizon"), str(f, "target_date"), str(f, "vision")],
   );
   refresh();
   redirect("/goals");
@@ -286,6 +286,12 @@ export async function saveDailyReview(f: FormData) {
 }
 
 /* ---------- Settings ---------- */
+
+export async function saveLifeVision(f: FormData) {
+  await setSetting("life_vision", (str(f, "vision") ?? "").slice(0, 2000));
+  refresh();
+  redirect((str(f, "back") ?? "/goals") + "?notice=" + encodeURIComponent("Your vision is saved. You'll see it every day."));
+}
 
 export async function saveAiAccess(f: FormData) {
   const areas = ["tasks", "goals", "habits", "thoughts", "reviews"];

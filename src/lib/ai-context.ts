@@ -1,5 +1,5 @@
 import { q, getSetting } from "./db";
-import { goals, habits, metrics, missedTasks, todaysTasks } from "./data";
+import { goals, habits, lifeVision, metrics, missedTasks, todaysTasks } from "./data";
 import { addDays } from "./dates";
 
 export type AiAccess = { tasks: boolean; goals: boolean; habits: boolean; thoughts: boolean; reviews: boolean };
@@ -22,8 +22,9 @@ export async function buildContext(day: string) {
     );
   }
   if (access.goals) {
-    const g = await goals();
-    parts.push("ACTIVE GOALS:\n" + (g.map((x) => `- ${x.title} [${x.pillar}, ${x.horizon}${x.target_date ? `, by ${x.target_date}` : ""}] ${x.done_tasks}/${x.open_tasks + x.done_tasks} tasks done`).join("\n") || "(none)"));
+    const [g, vision] = await Promise.all([goals(), lifeVision()]);
+    if (vision) parts.push("THE OWNER'S LIFE VISION (where they want to be; gently connect advice back to it):\n" + vision);
+    parts.push("ACTIVE GOALS:\n" + (g.map((x) => `- ${x.title} [${x.pillar}, ${x.horizon}${x.target_date ? `, by ${x.target_date}` : ""}] ${x.done_tasks}/${x.open_tasks + x.done_tasks} tasks done${x.vision ? `; where they want to be: ${x.vision}` : ""}`).join("\n") || "(none)"));
   }
   if (access.habits) {
     const h = await habits(addDays(day, -6));

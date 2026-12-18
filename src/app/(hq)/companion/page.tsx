@@ -5,7 +5,9 @@ import { Chat } from "./chat";
 
 export const metadata = { title: "Companion · My Life HQ" };
 
-export default async function Companion() {
+export default async function Companion({ searchParams }: PageProps<"/companion">) {
+  const sp = await searchParams;
+  const ask = typeof sp.ask === "string" ? sp.ask.slice(0, 1000) : "";
   const access = await getAiAccess();
   const allowed = Object.entries(access).filter(([, v]) => v).map(([k]) => k);
   return (
@@ -18,7 +20,7 @@ export default async function Companion() {
       <p className="-mt-3 mb-4 text-xs muted">
         Can see: {allowed.length ? allowed.join(", ") : "nothing"}. <Link href="/settings" className="underline">Change</Link>. Conversations aren&apos;t saved.
       </p>
-      <Chat />
+      <Chat initialInput={ask} />
     </div>
   );
 }

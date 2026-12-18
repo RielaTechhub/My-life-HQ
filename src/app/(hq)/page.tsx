@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { captureThought, createTask, saveDailyReview, toggleHabit } from "./actions";
-import { doneToday, goals, habits, metrics, missedTasks, todaysTasks } from "@/lib/data";
+import { doneToday, goals, habits, lifeVision, metrics, missedTasks, todaysTasks } from "@/lib/data";
+import { VisionCard, WordForToday } from "@/components/inspiration";
 import { getTimeZone, greeting, prettyDate, today } from "@/lib/dates";
 import { q } from "@/lib/db";
 import { PILLARS } from "@/lib/pillars";
@@ -14,7 +15,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
   const sp = await searchParams;
   const day = await today();
   const tz = await getTimeZone();
-  const [tasks, missed, done, goalList, habitList, m, hello, [review]] = await Promise.all([
+  const [tasks, missed, done, goalList, habitList, m, hello, [review], vision] = await Promise.all([
     todaysTasks(day),
     missedTasks(day),
     doneToday(day, tz),
@@ -23,6 +24,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
     metrics(day),
     greeting(),
     q<{ morning_intention: string | null }>("SELECT morning_intention FROM daily_reviews WHERE day = $1", [day]),
+    lifeVision(),
   ]);
   const majors = tasks.filter((t) => t.priority === "major");
   const secondary = tasks.filter((t) => t.priority !== "major");
@@ -58,6 +60,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
         </div>
       </section>
       <Notice text={sp.notice} />
+      <VisionCard vision={vision} goals={goalList} day={day} />
 
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6">
@@ -105,6 +108,8 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
         </div>
 
         <div className="space-y-6">
+          <WordForToday day={day} />
+
           <section className="card">
             <SectionTitle icon="✎" color="var(--tone-3)">Quick capture</SectionTitle>
             <form action={captureThought} className="mt-3 space-y-2">
