@@ -26,6 +26,7 @@ export function Chat() {
 
   // Voice: read answers aloud and talk instead of typing.
   const [voiceOk, setVoiceOk] = useState({ speak: false, listen: false });
+  const [naturalVoice, setNaturalVoice] = useState(false);
   const [autoRead, setAutoRead] = useState(false);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [listening, setListening] = useState(false);
@@ -38,6 +39,7 @@ export function Chat() {
       setAutoRead(localStorage.getItem("lhq_autoread") === "1");
     }, 0);
     if (canSpeak()) window.speechSynthesis.getVoices();
+    fetch("/api/tts").then((r) => r.json()).then((d) => setNaturalVoice(!!d.enabled)).catch(() => {});
     return () => { clearTimeout(id); stopSpeaking(); recRef.current?.stop(); };
   }, []);
 
@@ -135,7 +137,7 @@ export function Chat() {
         {messages.map((m) => (
           <div key={m.id} className={m.role === "user" ? "ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[image:var(--grad)] px-4 py-2 text-[#f7f1ea]" : "max-w-[95%] rounded-2xl rounded-bl-md bg-[var(--accent-soft)] px-4 py-3"}>
             {m.parts.map((p, i) => p.type === "text" ? <div key={i} className="whitespace-pre-wrap leading-relaxed">{p.text}</div> : null)}
-            {m.role === "assistant" && voiceOk.speak && !(busy && m.id === messages[messages.length - 1]?.id) && (
+            {m.role === "assistant" && (voiceOk.speak || naturalVoice) && !(busy && m.id === messages[messages.length - 1]?.id) && (
               <button
                 onClick={() => readAloud(m.id, textOf(m))}
                 className="mt-2 inline-flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface-solid)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent)]"
@@ -154,12 +156,13 @@ export function Chat() {
         )}
       </div>
 
-      {(voiceOk.speak || voiceOk.listen) && (
+      {(voiceOk.speak || voiceOk.listen || naturalVoice) && (
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-          {voiceOk.speak && (
+          {(voiceOk.speak || naturalVoice) && (
             <label className="flex cursor-pointer items-center gap-2">
               <input type="checkbox" checked={autoRead} onChange={toggleAutoRead} />
               Read answers aloud
+              <span className="muted text-xs">({naturalVoice ? "natural Google voice" : "device voice"})</span>
             </label>
           )}
           {listening && <span className="font-semibold text-[var(--accent)]">● Listening… speak now</span>}

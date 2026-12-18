@@ -52,8 +52,12 @@ function pickVoice() {
   );
 }
 
-export function speak(text: string, onEnd?: () => void) {
-  if (!canSpeak()) return;
+let player: HTMLAudioElement | null = null;
+let cloudVoice: boolean | null = null; // null = unknown, false = not configured or failing
+let speakToken = 0;
+
+function browserSpeak(text: string, onEnd?: () => void) {
+  if (!canSpeak()) { onEnd?.(); return; }
   const synth = window.speechSynthesis;
   synth.cancel();
   // Long answers are read in sentence-sized chunks; some browsers cut off long utterances.
@@ -68,6 +72,39 @@ export function speak(text: string, onEnd?: () => void) {
   });
 }
 
+/**
+ * Speaks text with the natural Google AI Studio voice when it is set up,
+ * otherwise with the browser's own voice.
+ */
+export function speak(text: string, onEnd?: () => void) {
+  stopSpeaking();
+  const token = ++speakToken;
+  if (cloudVoice === false) return browserSpeak(text, onEnd);
+  (async () => {
+    try {
+      const res = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: forSpeech(text) }),
+      });
+      if (res.status === 503) cloudVoice = false;
+      if (!res.ok) throw new Error(String(res.status));
+      const blob = await res.blob();
+      if (token !== speakToken) return; // stopped or replaced meanwhile
+      cloudVoice = true;
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      player = audio;
+      audio.onended = () => { URL.revokeObjectURL(url); if (player === audio) player = null; onEnd?.(); };
+      await audio.play();
+    } catch {
+      if (token === speakToken) browserSpeak(text, onEnd);
+    }
+  })();
+}
+
 export function stopSpeaking() {
+  speakToken++;
+  if (player) { player.pause(); player = null; }
   if (canSpeak()) window.speechSynthesis.cancel();
 }
