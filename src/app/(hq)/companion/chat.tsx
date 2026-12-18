@@ -36,10 +36,10 @@ export function Chat() {
           <button
             key={m.id}
             onClick={() => setMode(m.id)}
-            className={`rounded-xl border p-3 text-left ${mode === m.id ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "border-[var(--line)] bg-[var(--surface)]"}`}
+            className={`rounded-2xl border p-3 text-left transition ${mode === m.id ? "border-transparent bg-[image:var(--grad)] text-white shadow-lg" : "border-[var(--line)] bg-[var(--surface)] hover:border-[var(--accent)]"}`}
           >
             <div className="font-medium">{m.label}</div>
-            <div className="text-xs muted">{m.hint}</div>
+            <div className={`text-xs ${mode === m.id ? "text-white/80" : "muted"}`}>{m.hint}</div>
           </button>
         ))}
       </div>
@@ -54,7 +54,7 @@ export function Chat() {
           </div>
         )}
         {messages.map((m) => (
-          <div key={m.id} className={m.role === "user" ? "ml-auto max-w-[85%] rounded-xl bg-[var(--accent-soft)] px-4 py-2" : "max-w-[95%]"}>
+          <div key={m.id} className={m.role === "user" ? "ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[image:var(--grad)] px-4 py-2 text-white" : "max-w-[95%] rounded-2xl rounded-bl-md bg-[var(--accent-soft)] px-4 py-3"}>
             {m.parts.map((p, i) => p.type === "text" ? <div key={i} className="whitespace-pre-wrap leading-relaxed">{p.text}</div> : null)}
           </div>
         ))}

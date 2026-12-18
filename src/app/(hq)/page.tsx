@@ -7,7 +7,8 @@ import { PILLARS } from "@/lib/pillars";
 import { challengeFor } from "@/lib/prompts";
 import { TaskItem } from "@/components/task-item";
 import { FocusTimer } from "@/components/focus-timer";
-import { Empty, GoalSelect, Notice, PillarSelect, Stat } from "@/components/ui";
+import { Empty, GoalSelect, Notice, PillarSelect, SectionTitle, Stat } from "@/components/ui";
+import { ProgressRing } from "@/components/progress-ring";
 
 export default async function Dashboard({ searchParams }: PageProps<"/">) {
   const sp = await searchParams;
@@ -30,26 +31,30 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
 
   return (
     <div className="space-y-6">
-      <section>
-        <p className="text-sm muted">{prettyDate(day)}</p>
-        <h1 className="font-serif text-3xl sm:text-4xl">{hello}.</h1>
-        <div className="mt-3 card !bg-[var(--accent-soft)]">
-          <h2 className="text-sm font-semibold uppercase tracking-wide">Daily briefing</h2>
-          <ul className="mt-2 space-y-1 text-sm">
-            <li>
-              {majors.length === 0
-                ? "You haven't chosen today's major priorities yet. Pick up to three."
-                : `${majors.length} major ${majors.length === 1 ? "priority" : "priorities"} and ${secondary.length} secondary ${secondary.length === 1 ? "task" : "tasks"} planned${minutes ? `, about ${Math.round(minutes / 6) / 10} hours of work` : ""}.`}
-            </li>
-            {missed.length > 0 && (
-              <li className="text-[var(--warn)]">
-                {missed.length} missed {missed.length === 1 ? "task needs" : "tasks need"} a short review before {missed.length === 1 ? "it moves" : "they move"}.{" "}
-                <Link href="/review" className="underline">Review now</Link>
+      <section className="card-grad">
+        <div className="relative z-[1] grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/75">{prettyDate(day)}</p>
+            <h1 className="mt-1 font-serif text-4xl font-semibold sm:text-5xl">{hello}.</h1>
+            <ul className="mt-4 space-y-1.5 text-[0.95rem] text-white/95">
+              <li>
+                {majors.length === 0
+                  ? "You haven't chosen today's major priorities yet. Pick up to three."
+                  : `${majors.length} major ${majors.length === 1 ? "priority" : "priorities"} and ${secondary.length} secondary ${secondary.length === 1 ? "task" : "tasks"} planned${minutes ? `, about ${Math.round(minutes / 6) / 10} hours of work` : ""}.`}
               </li>
-            )}
-            {done.length > 0 && <li>{done.length} done today. Well done.</li>}
-            <li className="muted">Today&apos;s challenge (original prompt): {challengeFor(day)}</li>
-          </ul>
+              {missed.length > 0 && (
+                <li>
+                  ⚠ {missed.length} missed {missed.length === 1 ? "task needs" : "tasks need"} a short review before {missed.length === 1 ? "it moves" : "they move"}.{" "}
+                  <Link href="/review" className="font-semibold underline underline-offset-2">Review now</Link>
+                </li>
+              )}
+              {done.length > 0 && <li>✓ {done.length} done today. Well done.</li>}
+            </ul>
+            <div className="mt-4 rounded-2xl bg-white/15 px-4 py-3 text-sm backdrop-blur">
+              <span className="font-semibold">Today&apos;s challenge</span> <span className="text-white/70">(original prompt)</span>: {challengeFor(day)}
+            </div>
+          </div>
+          <ProgressRing done={done.length} total={done.length + tasks.length} />
         </div>
       </section>
       <Notice text={sp.notice} />
@@ -57,7 +62,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6">
           <section className="card">
-            <h2 className="h2">Morning commitment</h2>
+            <SectionTitle icon="☀" color="#ffb547">Morning commitment</SectionTitle>
             <form action={saveDailyReview} className="mt-3 flex gap-2">
               <input type="hidden" name="day" value={day} />
               <input type="hidden" name="back" value="/" />
@@ -67,10 +72,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
           </section>
 
           <section className="card">
-            <div className="flex items-baseline justify-between">
-              <h2 className="h2">Today</h2>
-              <span className="text-sm muted">{majors.length}/3 major</span>
-            </div>
+            <SectionTitle icon="★" color="#6d4aff" aside={<span className="chip">{majors.length}/3 major</span>}>Today</SectionTitle>
             {tasks.length === 0 && done.length === 0 ? (
               <div className="mt-3"><Empty>Nothing planned for today yet. Add your first priority below.</Empty></div>
             ) : (
@@ -104,7 +106,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
 
         <div className="space-y-6">
           <section className="card">
-            <h2 className="h2">Quick capture</h2>
+            <SectionTitle icon="✎" color="#ff5e8a">Quick capture</SectionTitle>
             <form action={captureThought} className="mt-3 space-y-2">
               <input type="hidden" name="back" value="/" />
               <textarea name="content" required rows={3} className="input" placeholder="Anything on your mind. Sort it later." />
@@ -113,10 +115,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
           </section>
 
           <section className="card">
-            <div className="flex items-baseline justify-between">
-              <h2 className="h2">Habits today</h2>
-              <Link href="/habits" className="text-sm muted hover:underline">Manage</Link>
-            </div>
+            <SectionTitle icon="✦" color="#2e8b57" aside={<Link href="/habits" className="text-sm font-semibold text-[var(--accent)] hover:underline">Manage</Link>}>Habits today</SectionTitle>
             {habitList.length === 0 ? (
               <div className="mt-3"><Empty href="/habits" cta="Add a habit.">No habits yet.</Empty></div>
             ) : (
@@ -128,7 +127,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
                       <form action={toggleHabit} className="flex items-center gap-3">
                         <input type="hidden" name="id" value={h.id} />
                         <input type="hidden" name="day" value={day} />
-                        <button className={`flex h-5 w-5 items-center justify-center rounded border ${on ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--background)]" : "border-[var(--muted)]"}`} aria-label={`Toggle ${h.name}`}>
+                        <button className={`flex h-5 w-5 items-center justify-center rounded border ${on ? "border-transparent bg-[image:var(--grad)] text-white" : "border-[var(--muted)]"}`} aria-label={`Toggle ${h.name}`}>
                           {on && <span className="text-xs">✓</span>}
                         </button>
                         <span className={on ? "muted line-through" : ""}>{h.name}</span>
@@ -141,23 +140,23 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
           </section>
 
           <section className="grid grid-cols-2 gap-3">
-            <Stat label="Follow-through" value={m.followThrough === null ? "–" : `${m.followThrough}%`} hint="Done or consciously cancelled, last 7 days" />
-            <Stat label="Recovery" value={m.recovery === null ? "–" : `${m.recovery}%`} hint="Missed tasks reviewed, last 7 days" />
-            <Stat label="Habits" value={m.habitConsistency === null ? "–" : `${m.habitConsistency}%`} hint="Consistency, last 7 days" />
-            <Stat label="Done" value={String(m.done7)} hint="Tasks completed, last 7 days" />
+            <Stat color="#6d4aff" label="Follow-through" value={m.followThrough === null ? "–" : `${m.followThrough}%`} hint="Done or consciously cancelled, last 7 days" />
+            <Stat color="#ff5e8a" label="Recovery" value={m.recovery === null ? "–" : `${m.recovery}%`} hint="Missed tasks reviewed, last 7 days" />
+            <Stat color="#2e8b57" label="Habits" value={m.habitConsistency === null ? "–" : `${m.habitConsistency}%`} hint="Consistency, last 7 days" />
+            <Stat color="#e09a1a" label="Done" value={String(m.done7)} hint="Tasks completed, last 7 days" />
           </section>
 
           <section className="card">
-            <h2 className="h2">Pillar balance</h2>
+            <SectionTitle icon="◈" color="#c04cfd">Pillar balance</SectionTitle>
             <p className="text-xs muted">Completed tasks per pillar, last 30 days</p>
             <ul className="mt-3 space-y-2">
               {PILLARS.map((p) => {
                 const n = m.pillarDone[p.id] ?? 0;
                 return (
                   <li key={p.id} className="text-sm">
-                    <div className="flex justify-between"><span>{p.name}</span><span className="muted">{n}</span></div>
-                    <div className="mt-1 h-1.5 rounded-full bg-[var(--line)]">
-                      <div className="h-1.5 rounded-full" style={{ width: `${(n / maxPillar) * 100}%`, background: p.color }} />
+                    <div className="flex justify-between font-medium"><span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full" style={{ background: p.color }} />{p.name}</span><span className="muted">{n}</span></div>
+                    <div className="mt-1 h-2.5 rounded-full bg-[var(--line)]">
+                      <div className="h-2.5 rounded-full transition-all" style={{ width: `${Math.max(n ? 6 : 0, (n / maxPillar) * 100)}%`, background: `linear-gradient(90deg, ${p.color}aa, ${p.color})` }} />
                     </div>
                   </li>
                 );

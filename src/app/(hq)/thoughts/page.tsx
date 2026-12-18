@@ -29,7 +29,7 @@ export default async function Thoughts({ searchParams }: PageProps<"/thoughts">)
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Thought organiser" subtitle="Capture first. Organise later. Your original words are always kept as written." />
+      <PageHeader icon="✎" title="Thought organiser" subtitle="Capture first. Organise later. Your original words are always kept as written." />
       <Notice text={sp.notice} />
       <form action={captureThought} className="card space-y-2">
         <input type="hidden" name="back" value="/thoughts" />

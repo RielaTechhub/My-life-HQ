@@ -11,6 +11,7 @@ export default async function Companion() {
   return (
     <div>
       <PageHeader
+        icon="✧"
         title="Companion"
         subtitle="A thinking partner, teacher, examiner and accountability partner in one."
       />

@@ -14,7 +14,7 @@ export default async function Goals({ searchParams }: PageProps<"/goals">) {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Goals" subtitle="Long-term direction, broken into horizons and linked to the six pillars." />
+      <PageHeader icon="◎" title="Goals" subtitle="Long-term direction, broken into horizons and linked to the six pillars." />
       <div className="flex gap-1 text-sm">
         {(["active", "done", "archived"] as const).map((v) => (
           <Link key={v} href={v === "active" ? "/goals" : `/goals?view=${v}`} className={`chip capitalize ${view === v ? "!border-[var(--foreground)] !text-[var(--foreground)]" : ""}`}>{v}</Link>

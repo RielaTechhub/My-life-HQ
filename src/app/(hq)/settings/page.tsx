@@ -19,7 +19,7 @@ export default async function Settings({ searchParams }: PageProps<"/settings">)
   const tz = await getTimeZone();
   return (
     <div className="max-w-2xl space-y-6">
-      <PageHeader title="Settings" />
+      <PageHeader icon="⚙" title="Settings" />
       <Notice text={sp.notice} />
       <section className="card">
         <h2 className="h2">What the AI companion may see</h2>

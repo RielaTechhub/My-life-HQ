@@ -1,17 +1,37 @@
+import { PILLARS } from "@/lib/pillars";
 import { LoginForm } from "./form";
 
 export const metadata = { title: "Sign in · My Life HQ" };
 
 export default function LoginPage() {
   return (
-    <main className="flex flex-1 items-center justify-center px-4 py-16">
-      <div className="w-full max-w-sm">
-        <p className="text-sm uppercase tracking-[0.2em] text-[var(--muted)]">Private</p>
-        <h1 className="mt-2 font-serif text-4xl">My Life HQ</h1>
-        <p className="mt-3 text-[var(--muted)]">
-          A dependable place to keep promises to yourself, recover when life interrupts, and turn what you learn into how you live.
-        </p>
-        <LoginForm />
+    <main className="flex flex-1 items-center justify-center px-4 py-10">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-[28px] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow)] backdrop-blur md:grid-cols-[1.1fr_1fr]">
+        <section className="card-grad !rounded-none !p-8 sm:!p-10">
+          <div className="relative z-[1]">
+            <span className="icon-badge !h-12 !w-12 bg-white/20 font-serif text-lg font-bold">HQ</span>
+            <h1 className="mt-6 font-serif text-4xl font-semibold leading-tight sm:text-5xl">
+              Live with intention.<br />Grow every day.
+            </h1>
+            <p className="mt-4 max-w-md text-white/85">
+              Your private command centre for planning, accountability, learning and reflection, built around your real life.
+            </p>
+            <ul className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {PILLARS.map((p) => (
+                <li key={p.id} className="rounded-2xl bg-white/15 px-3 py-2.5 text-sm font-semibold backdrop-blur">
+                  <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full ring-2 ring-white/60" style={{ background: p.color }} />
+                  {p.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+        <section className="flex flex-col justify-center p-8 sm:p-10">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--accent)]">Private · owner only</p>
+          <h2 className="mt-2 font-serif text-3xl font-semibold">Welcome back</h2>
+          <p className="mt-2 muted">Keep your promises to yourself, recover when life interrupts, and turn what you learn into how you live.</p>
+          <LoginForm />
+        </section>
       </div>
     </main>
   );

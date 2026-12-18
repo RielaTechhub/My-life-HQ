@@ -36,8 +36,8 @@ export function FocusTimer() {
 
   return (
     <div className="card">
-      <div className="flex items-center justify-between">
-        <h2 className="h2">Focus session</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="h2 flex items-center gap-2.5"><span className="icon-badge" style={{ background: "#2f6fb0" }}>◷</span>Focus session</h2>
         <div className="flex gap-1">
           {PRESETS.map((p) => (
             <button
@@ -52,14 +52,14 @@ export function FocusTimer() {
       </div>
       <p className="mt-1 text-sm muted">Not feeling it? Commit to five minutes only. Starting is the hard part.</p>
       <div className="mt-4 flex items-center gap-4">
-        <span className="font-mono text-4xl tabular-nums">{mm}:{ss}</span>
+        <span className="grad-text font-mono text-5xl font-bold tabular-nums">{mm}:{ss}</span>
         <button className="btn btn-primary" onClick={() => setRunning((r) => !r)} disabled={finished}>
           {finished ? "Done" : running ? "Pause" : left === total ? "Start" : "Resume"}
         </button>
         <button className="btn" onClick={() => { setRunning(false); setLeft(total); }}>Reset</button>
       </div>
-      <div className="mt-3 h-1.5 rounded-full bg-[var(--line)]">
-        <div className="h-1.5 rounded-full bg-[var(--accent)] transition-all" style={{ width: `${pct}%` }} />
+      <div className="mt-3 h-2.5 rounded-full bg-[var(--line)]">
+        <div className="h-2.5 rounded-full bg-[image:var(--grad)] transition-all" style={{ width: `${pct}%` }} />
       </div>
       <form
         className="mt-4 flex gap-2"

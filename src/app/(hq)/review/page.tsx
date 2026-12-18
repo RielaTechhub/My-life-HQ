@@ -23,7 +23,7 @@ export default async function Review({ searchParams }: PageProps<"/review">) {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Review" subtitle="No silent rollover. Missed commitments get a short, honest review, then a clear next step." />
+      <PageHeader icon="↺" title="Review" subtitle="No silent rollover. Missed commitments get a short, honest review, then a clear next step." />
       <Notice text={sp.notice} />
 
       <section className="space-y-3">

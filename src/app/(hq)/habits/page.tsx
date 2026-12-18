@@ -13,7 +13,7 @@ export default async function Habits() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Habits & routines" subtitle="Consistency over streaks. Missing a day is information, not failure." />
+      <PageHeader icon="✦" title="Habits & routines" subtitle="Consistency over streaks. Missing a day is information, not failure." />
       <section className="card overflow-x-auto">
         {list.length === 0 ? <Empty>No habits yet. Start with one small routine you can keep on a busy workday.</Empty> : (
           <table className="w-full min-w-[640px] text-sm">
