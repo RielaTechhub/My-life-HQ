@@ -1,0 +1,79 @@
+import Link from "next/link";
+import { createTask } from "../actions";
+import { goals, tasksWhere } from "@/lib/data";
+import { addDays, prettyDate, today } from "@/lib/dates";
+import { PILLARS } from "@/lib/pillars";
+import { TaskItem } from "@/components/task-item";
+import { TaskFields } from "@/components/task-form";
+import { Empty, Notice, PageHeader } from "@/components/ui";
+
+export const metadata = { title: "Planner · My Life HQ" };
+
+export default async function Planner({ searchParams }: PageProps<"/planner">) {
+  const sp = await searchParams;
+  const day = await today();
+  const pillar = typeof sp.pillar === "string" ? sp.pillar : null;
+  const pf = "($2::text IS NULL OR t.pillar = $2)";
+  const [upcoming, someday, recent, goalList] = await Promise.all([
+    tasksWhere(`t.status = 'open' AND t.due_date >= $1 AND ${pf}`, [day, pillar]),
+    tasksWhere(`t.status = 'open' AND t.due_date IS NULL AND ${pf}`, [day, pillar], "t.created_at DESC"),
+    tasksWhere(`t.status IN ('done','cancelled') AND coalesce(t.completed_at, t.created_at) > now() - interval '7 days' AND ${pf} AND $1::date IS NOT NULL`, [day, pillar], "coalesce(t.completed_at, t.created_at) DESC"),
+    goals(),
+  ]);
+  const byDay = new Map<string, typeof upcoming>();
+  for (const t of upcoming) byDay.set(t.due_date!, [...(byDay.get(t.due_date!) ?? []), t]);
+
+  return (
+    <div className="space-y-6">
+      <PageHeader title="Planner" subtitle="Break goals into small, dated actions with realistic durations." />
+      <Notice text={sp.notice} />
+      <div className="flex flex-wrap gap-1 text-sm">
+        <Link href="/planner" className={`chip ${!pillar ? "!text-[var(--foreground)] !border-[var(--foreground)]" : ""}`}>All pillars</Link>
+        {PILLARS.map((p) => (
+          <Link key={p.id} href={`/planner?pillar=${p.id}`} className="chip" style={pillar === p.id ? { borderColor: p.color, color: p.color } : {}}>{p.name}</Link>
+        ))}
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="space-y-6">
+          <section className="card">
+            <h2 className="h2">Scheduled</h2>
+            {upcoming.length === 0 ? (
+              <div className="mt-3"><Empty>No dated tasks ahead.</Empty></div>
+            ) : (
+              [...byDay.entries()].map(([d, list]) => (
+                <div key={d} className="mt-4">
+                  <h3 className="text-sm font-semibold">
+                    {d === day ? "Today" : d === addDays(day, 1) ? "Tomorrow" : prettyDate(d)}
+                  </h3>
+                  <ul className="divide-y divide-[var(--line)]">{list.map((t) => <TaskItem key={t.id} task={t} />)}</ul>
+                </div>
+              ))
+            )}
+          </section>
+          <section className="card">
+            <h2 className="h2">Not yet scheduled</h2>
+            <p className="text-sm muted">Give these a date when you are ready to commit.</p>
+            {someday.length === 0 ? <div className="mt-3"><Empty>Nothing here.</Empty></div> : (
+              <ul className="divide-y divide-[var(--line)]">{someday.map((t) => <TaskItem key={t.id} task={t} />)}</ul>
+            )}
+          </section>
+          {recent.length > 0 && (
+            <section className="card">
+              <h2 className="h2">Closed this week</h2>
+              <ul className="divide-y divide-[var(--line)]">{recent.map((t) => <TaskItem key={t.id} task={t} showDate />)}</ul>
+            </section>
+          )}
+        </div>
+        <section className="card h-fit">
+          <h2 className="h2 mb-3">New task</h2>
+          <form action={createTask} className="space-y-3">
+            <input type="hidden" name="back" value="/planner" />
+            <TaskFields goals={goalList} defaultDue={day} />
+            <button className="btn btn-primary w-full">Add task</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  );
+}
