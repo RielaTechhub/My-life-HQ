@@ -1,11 +1,13 @@
 import { PILLARS } from "@/lib/pillars";
 import { LoginForm } from "./form";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export const metadata = { title: "Sign in · My Life HQ" };
 
 export default function LoginPage() {
   return (
-    <main className="flex flex-1 items-center justify-center px-4 py-10">
+    <main className="relative flex flex-1 items-center justify-center px-4 py-10">
+      <div className="absolute right-4 top-4"><ThemeToggle /></div>
       <div className="grid w-full max-w-5xl overflow-hidden rounded-[28px] border border-[var(--line)] bg-[var(--surface)] shadow-[var(--shadow)] backdrop-blur md:grid-cols-[1.1fr_1fr]">
         <section className="card-grad !rounded-none !p-8 sm:!p-10">
           <div className="relative z-[1]">
@@ -13,7 +15,7 @@ export default function LoginPage() {
             <h1 className="mt-6 font-serif text-4xl font-semibold leading-tight sm:text-5xl">
               Live with intention.<br />Grow every day.
             </h1>
-            <p className="mt-4 max-w-md text-white/85">
+            <p className="mt-4 max-w-md text-[#f7f1ea]/85">
               Your private command centre for planning, accountability, learning and reflection, built around your real life.
             </p>
             <ul className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3">

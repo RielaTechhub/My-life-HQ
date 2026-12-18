@@ -25,14 +25,14 @@ export function Nav({ missed }: { missed: number }) {
             href={l.href}
             className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 transition ${
               active
-                ? "bg-[image:var(--grad)] text-white shadow-[0_6px_16px_-6px_rgba(192,76,253,0.7)]"
+                ? "bg-[image:var(--grad)] text-[var(--on-grad)] shadow-[var(--btn-shadow)]"
                 : "text-[var(--muted)] hover:bg-[var(--accent-soft)] hover:text-[var(--foreground)]"
             }`}
           >
             <span aria-hidden>{l.icon}</span>
             {l.label}
             {l.href === "/review" && missed > 0 && (
-              <span className={`ml-0.5 rounded-full px-1.5 text-xs ${active ? "bg-white/25" : "bg-[var(--warn)] text-white"}`}>{missed}</span>
+              <span className={`ml-0.5 rounded-full px-1.5 text-xs ${active ? "bg-white/25" : "bg-[var(--warn)] text-[#f7f1ea]"}`}>{missed}</span>
             )}
           </Link>
         );

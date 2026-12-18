@@ -1,10 +1,10 @@
 export const PILLARS = [
-  { id: "spiritual", name: "Spiritual", color: "#7c5cbf", purpose: "Deepen relationship with God and practise faith consistently." },
-  { id: "intellectual", name: "Intellectual", color: "#2f6fb0", purpose: "Become more informed, curious and capable of independent thought." },
-  { id: "physical", name: "Health & wellness", color: "#2e8b57", purpose: "Build sustainable habits that support wellbeing." },
-  { id: "professional", name: "Professional", color: "#c27c0e", purpose: "Strengthen skills, confidence and career opportunities." },
-  { id: "financial", name: "Financial", color: "#0f8a8a", purpose: "Improve financial awareness and build healthier money habits." },
-  { id: "personal", name: "Personal", color: "#c2410c", purpose: "Grow in discipline, character, relationships and self-awareness." },
+  { id: "spiritual", name: "Spiritual", color: "#7b3f73", purpose: "Deepen relationship with God and practise faith consistently." },
+  { id: "intellectual", name: "Intellectual", color: "var(--tone-2)", purpose: "Become more informed, curious and capable of independent thought." },
+  { id: "physical", name: "Health & wellness", color: "var(--tone-5)", purpose: "Build sustainable habits that support wellbeing." },
+  { id: "professional", name: "Professional", color: "#b8843f", purpose: "Strengthen skills, confidence and career opportunities." },
+  { id: "financial", name: "Financial", color: "#3d7470", purpose: "Improve financial awareness and build healthier money habits." },
+  { id: "personal", name: "Personal", color: "#b83a5e", purpose: "Grow in discipline, character, relationships and self-awareness." },
 ] as const;
 
 export type PillarId = (typeof PILLARS)[number]["id"];

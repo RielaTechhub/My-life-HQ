@@ -37,7 +37,7 @@ export function FocusTimer() {
   return (
     <div className="card">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="h2 flex items-center gap-2.5"><span className="icon-badge" style={{ background: "#2f6fb0" }}>◷</span>Focus session</h2>
+        <h2 className="h2 flex items-center gap-2.5"><span className="icon-badge" style={{ background: "var(--tone-2)" }}>◷</span>Focus session</h2>
         <div className="flex gap-1">
           {PRESETS.map((p) => (
             <button

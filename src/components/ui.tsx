@@ -6,7 +6,7 @@ export function PillarChip({ id }: { id: string | null | undefined }) {
   const p = pillar(id);
   if (!p) return null;
   return (
-    <span className="chip" style={{ borderColor: p.color + "40", color: p.color, background: p.color + "14" }}>
+    <span className="chip pillar-chip" style={{ "--pc": p.color } as React.CSSProperties}>
       <span className="h-1.5 w-1.5 rounded-full" style={{ background: p.color }} />
       {p.name}
     </span>
@@ -66,7 +66,7 @@ export function Empty({ children, href, cta }: { children: React.ReactNode; href
   );
 }
 
-export function Stat({ label, value, hint, color = "#6d4aff" }: { label: string; value: string; hint?: string; color?: string }) {
+export function Stat({ label, value, hint, color = "var(--tone-1)" }: { label: string; value: string; hint?: string; color?: string }) {
   return (
     <div className="card !p-4 relative overflow-hidden">
       <span className="absolute inset-x-0 top-0 h-1" style={{ background: color }} />

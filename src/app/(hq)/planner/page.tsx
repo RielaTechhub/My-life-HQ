@@ -37,7 +37,7 @@ export default async function Planner({ searchParams }: PageProps<"/planner">) {
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6">
           <section className="card">
-            <SectionTitle icon="◷" color="#6d4aff">Scheduled</SectionTitle>
+            <SectionTitle icon="◷" color="var(--tone-1)">Scheduled</SectionTitle>
             {upcoming.length === 0 ? (
               <div className="mt-3"><Empty>No dated tasks ahead.</Empty></div>
             ) : (
@@ -52,7 +52,7 @@ export default async function Planner({ searchParams }: PageProps<"/planner">) {
             )}
           </section>
           <section className="card">
-            <SectionTitle icon="…" color="#c04cfd">Not yet scheduled</SectionTitle>
+            <SectionTitle icon="…" color="var(--tone-2)">Not yet scheduled</SectionTitle>
             <p className="text-sm muted">Give these a date when you are ready to commit.</p>
             {someday.length === 0 ? <div className="mt-3"><Empty>Nothing here.</Empty></div> : (
               <ul className="divide-y divide-[var(--line)]">{someday.map((t) => <TaskItem key={t.id} task={t} />)}</ul>
@@ -60,13 +60,13 @@ export default async function Planner({ searchParams }: PageProps<"/planner">) {
           </section>
           {recent.length > 0 && (
             <section className="card">
-              <SectionTitle icon="✓" color="#2e8b57">Closed this week</SectionTitle>
+              <SectionTitle icon="✓" color="var(--tone-5)">Closed this week</SectionTitle>
               <ul className="divide-y divide-[var(--line)]">{recent.map((t) => <TaskItem key={t.id} task={t} showDate />)}</ul>
             </section>
           )}
         </div>
         <section className="card h-fit">
-          <div className="mb-3"><SectionTitle icon="+" color="#ff5e8a">New task</SectionTitle></div>
+          <div className="mb-3"><SectionTitle icon="+" color="var(--tone-3)">New task</SectionTitle></div>
           <form action={createTask} className="space-y-3">
             <input type="hidden" name="back" value="/planner" />
             <TaskFields goals={goalList} defaultDue={day} />

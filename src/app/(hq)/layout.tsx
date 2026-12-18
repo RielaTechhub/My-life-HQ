@@ -3,6 +3,7 @@ import { Nav } from "@/components/nav";
 import { missedTasks } from "@/lib/data";
 import { today } from "@/lib/dates";
 import { logout } from "@/app/login/actions";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default async function HqLayout({ children }: LayoutProps<"/">) {
   const missed = await missedTasks(await today());
@@ -15,6 +16,7 @@ export default async function HqLayout({ children }: LayoutProps<"/">) {
             <span className="font-serif text-xl font-semibold">My Life <span className="grad-text">HQ</span></span>
           </Link>
           <div className="flex items-center gap-4 text-sm font-medium">
+            <ThemeToggle />
             <Link href="/settings" className="muted hover:text-[var(--accent)]">Settings</Link>
             <form action={logout}>
               <button className="muted hover:text-[var(--accent)]">Sign out</button>

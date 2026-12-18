@@ -13,7 +13,7 @@ export function TaskItem({ task, showDate = false }: { task: Task; showDate?: bo
         <input type="hidden" name="status" value={done ? "open" : "done"} />
         <button
           aria-label={done ? "Mark as not done" : "Mark as done"}
-          className={`mt-0.5 flex h-5 w-5 items-center justify-center rounded-full border ${done ? "border-transparent bg-[image:var(--grad)] text-white" : "border-[var(--muted)] hover:border-[var(--accent)]"}`}
+          className={`mt-0.5 flex h-5 w-5 items-center justify-center rounded-full border ${done ? "border-transparent bg-[image:var(--grad)] text-[#f7f1ea]" : "border-[var(--muted)] hover:border-[var(--accent)]"}`}
         >
           {done && <span className="text-xs">✓</span>}
         </button>
@@ -23,7 +23,7 @@ export function TaskItem({ task, showDate = false }: { task: Task; showDate?: bo
           <Link href={`/planner/${task.id}`} className={`font-medium hover:underline ${done ? "line-through muted" : ""}`}>
             {task.title}
           </Link>
-          {task.priority === "major" && <span className="chip !border-transparent !bg-[image:var(--grad)] !text-white">★ Major</span>}
+          {task.priority === "major" && <span className="chip !border-transparent !bg-[image:var(--grad)] !text-[#f7f1ea]">★ Major</span>}
           <PillarChip id={task.pillar} />
           {task.postpone_count >= 2 && <span className="chip !border-[var(--warn)] !text-[var(--warn)]">Moved {task.postpone_count}×</span>}
         </div>
