@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { notify } from "./pwa";
 
 const PRESETS = [
   { label: "5-min start", mins: 5 },
@@ -27,7 +28,10 @@ export function FocusTimer() {
   }, [running, finished]);
 
   useEffect(() => {
-    if (finished && running) document.title = "Time's up · My Life HQ";
+    if (finished && running) {
+      document.title = "Time's up · My Life HQ";
+      notify("Focus session complete", "Nice work. Take a short break, then log your progress.");
+    }
   }, [finished, running]);
 
   const mm = String(Math.floor(left / 60)).padStart(2, "0");

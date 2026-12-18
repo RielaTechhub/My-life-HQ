@@ -1,7 +1,8 @@
 "use client";
 
 import { useChat } from "@ai-sdk/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { canListen, canSpeak, createRecognition, speak, stopSpeaking, type Recognition } from "@/components/voice";
 
 const MODES = [
   { id: "companion", label: "Companion", hint: "Think out loud, reflect, decide" },
@@ -23,10 +24,88 @@ export function Chat() {
   const [input, setInput] = useState("");
   const busy = status === "submitted" || status === "streaming";
 
+  // Voice: read answers aloud and talk instead of typing.
+  const [voiceOk, setVoiceOk] = useState({ speak: false, listen: false });
+  const [autoRead, setAutoRead] = useState(false);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [listening, setListening] = useState(false);
+  const recRef = useRef<Recognition | null>(null);
+  const spokenRef = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    const id = setTimeout(() => {
+      setVoiceOk({ speak: canSpeak(), listen: canListen() });
+      setAutoRead(localStorage.getItem("lhq_autoread") === "1");
+    }, 0);
+    if (canSpeak()) window.speechSynthesis.getVoices();
+    return () => { clearTimeout(id); stopSpeaking(); recRef.current?.stop(); };
+  }, []);
+
+  const textOf = (m: (typeof messages)[number]) => m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
+
+  const readAloud = (id: string, text: string) => {
+    if (speakingId === id) { stopSpeaking(); setSpeakingId(null); return; }
+    setSpeakingId(id);
+    speak(text, () => setSpeakingId(null));
+  };
+
+  // When an answer finishes and "read aloud" is on, speak it.
+  useEffect(() => {
+    if (status !== "ready" || !autoRead) return;
+    const last = messages[messages.length - 1];
+    if (!last || last.role !== "assistant" || spokenRef.current.has(last.id)) return;
+    spokenRef.current.add(last.id);
+    const text = last.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
+    const t = setTimeout(() => { setSpeakingId(last.id); speak(text, () => setSpeakingId(null)); }, 0);
+    return () => clearTimeout(t);
+  }, [status, autoRead, messages]);
+
+  const toggleAutoRead = () => {
+    const next = !autoRead;
+    setAutoRead(next);
+    localStorage.setItem("lhq_autoread", next ? "1" : "0");
+    if (!next) { stopSpeaking(); setSpeakingId(null); }
+  };
+
   const send = (text: string) => {
     if (!text.trim() || busy) return;
+    stopSpeaking();
+    setSpeakingId(null);
     sendMessage({ text }, { body: { mode } });
     setInput("");
+  };
+
+  const toggleListening = () => {
+    if (listening) { recRef.current?.stop(); return; }
+    const rec = createRecognition();
+    if (!rec) return;
+    stopSpeaking();
+    rec.lang = navigator.language || "en-GB";
+    rec.interimResults = true;
+    rec.continuous = false;
+    let finalText = "";
+    rec.onresult = (e) => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i];
+        if (r.isFinal) finalText += r[0].transcript;
+        else interim += r[0].transcript;
+      }
+      setInput((finalText + interim).trim());
+    };
+    rec.onerror = () => setListening(false);
+    rec.onend = () => {
+      setListening(false);
+      recRef.current = null;
+      if (finalText.trim()) {
+        // Spoken questions get spoken answers.
+        if (!autoRead) { setAutoRead(true); localStorage.setItem("lhq_autoread", "1"); }
+        send(finalText.trim());
+      }
+    };
+    recRef.current = rec;
+    setListening(true);
+    rec.start();
   };
 
   return (
@@ -56,6 +135,15 @@ export function Chat() {
         {messages.map((m) => (
           <div key={m.id} className={m.role === "user" ? "ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[image:var(--grad)] px-4 py-2 text-[#f7f1ea]" : "max-w-[95%] rounded-2xl rounded-bl-md bg-[var(--accent-soft)] px-4 py-3"}>
             {m.parts.map((p, i) => p.type === "text" ? <div key={i} className="whitespace-pre-wrap leading-relaxed">{p.text}</div> : null)}
+            {m.role === "assistant" && voiceOk.speak && !(busy && m.id === messages[messages.length - 1]?.id) && (
+              <button
+                onClick={() => readAloud(m.id, textOf(m))}
+                className="mt-2 inline-flex items-center gap-1 rounded-full border border-[var(--line)] bg-[var(--surface-solid)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent)]"
+                aria-label={speakingId === m.id ? "Stop reading" : "Read aloud"}
+              >
+                {speakingId === m.id ? "■ Stop" : "🔊 Listen"}
+              </button>
+            )}
           </div>
         ))}
         {status === "submitted" && <p className="text-sm muted">Thinking…</p>}
@@ -66,14 +154,36 @@ export function Chat() {
         )}
       </div>
 
+      {(voiceOk.speak || voiceOk.listen) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+          {voiceOk.speak && (
+            <label className="flex cursor-pointer items-center gap-2">
+              <input type="checkbox" checked={autoRead} onChange={toggleAutoRead} />
+              Read answers aloud
+            </label>
+          )}
+          {listening && <span className="font-semibold text-[var(--accent)]">● Listening… speak now</span>}
+        </div>
+      )}
       <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex gap-2">
+        {voiceOk.listen && (
+          <button
+            type="button"
+            onClick={toggleListening}
+            aria-label={listening ? "Stop listening" : "Speak your message"}
+            title={listening ? "Stop listening" : "Speak your message"}
+            className={`flex h-auto w-12 shrink-0 items-center justify-center rounded-xl border text-xl transition ${listening ? "animate-pulse border-transparent bg-[image:var(--grad)] text-[#f7f1ea]" : "border-[var(--line)] bg-[var(--surface-solid)] hover:border-[var(--tone-3)]"}`}
+          >
+            🎙
+          </button>
+        )}
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input); } }}
           rows={2}
           className="input"
-          placeholder="Message your companion (Shift+Enter for a new line)"
+          placeholder={listening ? "Listening…" : "Type or tap the mic to talk (Shift+Enter for a new line)"}
         />
         <div className="flex flex-col gap-1">
           {busy ? <button type="button" className="btn" onClick={stop}>Stop</button> : <button className="btn btn-primary">Send</button>}
