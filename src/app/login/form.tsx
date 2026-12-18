@@ -37,7 +37,7 @@ export function LoginForm({ signupsOpen, needsCode }: { signupsOpen: boolean; ne
       {signupsOpen && (
         <p className="text-center text-sm muted">New here? <button type="button" className="font-semibold text-[var(--accent)] underline" onClick={() => setMode("up")}>Create an account</button></p>
       )}
-      <p className="text-xs muted">Forgot your password? Ask the person who invited you to reset it.</p>
+      <p className="text-xs muted">Forgot your password? Ask the admin of this site to reset it for you.</p>
     </form>
   );
 }

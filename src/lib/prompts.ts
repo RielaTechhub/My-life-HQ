@@ -1,6 +1,6 @@
 /**
  * Original daily challenges and reflection prompts written for this app.
- * They are labelled as original in the UI and never attributed to anyone.
+ * They are never attributed to anyone.
  */
 export const DAILY_CHALLENGES = [
   "Finish one task you have been avoiding, even if it is only the first five minutes of it.",

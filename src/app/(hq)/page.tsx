@@ -55,7 +55,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
               {done.length > 0 && <li>✓ {done.length} done today. Well done.</li>}
             </ul>
             <div className="mt-4 rounded-2xl bg-white/15 px-4 py-3 text-sm backdrop-blur">
-              <span className="font-semibold">Today&apos;s challenge</span> <span className="text-[#f7f1ea]/70">(original prompt)</span>: {challengeFor(day)}
+              <span className="font-semibold">Today&apos;s challenge</span>: {challengeFor(day)}
             </div>
           </div>
           <ProgressRing done={done.length} total={done.length + tasks.length} />

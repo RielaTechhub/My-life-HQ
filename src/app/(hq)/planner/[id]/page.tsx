@@ -6,6 +6,7 @@ import { q } from "@/lib/db";
 import { prettyDate } from "@/lib/dates";
 import { TaskFields } from "@/components/task-form";
 import { TaskItem } from "@/components/task-item";
+import { FocusTimer } from "@/components/focus-timer";
 import { Notice } from "@/components/ui";
 
 const OUTCOME: Record<string, string> = {
@@ -48,6 +49,11 @@ export default async function TaskPage({ params, searchParams }: PageProps<"/pla
           </form>
         </section>
         <div className="space-y-6">
+          {task.status === "open" && (
+            <div id="focus" className="scroll-mt-40">
+              <FocusTimer taskId={task.id} title={task.title} step={task.next_action} autoStart={sp.start === "5"} />
+            </div>
+          )}
           <section className="card space-y-2">
             <h2 className="h2">Actions</h2>
             <div className="flex flex-wrap gap-2">

@@ -37,6 +37,16 @@ export function TaskItem({ task, showDate = false }: { task: Task; showDate?: bo
         </p>
         {task.next_action && !done && <p className="mt-1 text-sm">Next step: {task.next_action}</p>}
       </div>
+      {task.status === "open" && (
+        <Link
+          href={`/planner/${task.id}?start=5#focus`}
+          className="btn btn-sm shrink-0"
+          aria-label={`Start ${task.title} with a 5-minute timer`}
+          title="Start with a 5-minute timer"
+        >
+          ▶ Start
+        </Link>
+      )}
     </li>
   );
 }
