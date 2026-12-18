@@ -35,3 +35,7 @@ The database schema is in `db/schema.sql`.
 npm install
 npm run dev
 ```
+
+## Hosting
+
+Deployed on Vercel (project `my-life-hq-app`), linked to this repository: every push to `main` goes live automatically.
