@@ -3,6 +3,7 @@ import { getAiAccess } from "@/lib/ai-context";
 import { getTimeZone } from "@/lib/dates";
 import { Notice, PageHeader } from "@/components/ui";
 import { DeviceSettings } from "@/components/device-settings";
+import { ReplayTour } from "@/components/tour";
 
 export const metadata = { title: "Settings · My Life HQ" };
 
@@ -22,6 +23,7 @@ export default async function Settings({ searchParams }: PageProps<"/settings">)
     <div className="max-w-2xl space-y-6">
       <PageHeader icon="⚙" title="Settings" />
       <Notice text={sp.notice} />
+      <ReplayTour />
       <DeviceSettings />
       <section className="card">
         <h2 className="h2">What the AI companion may see</h2>

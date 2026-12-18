@@ -4,13 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  { href: "/", label: "Today", icon: "☀" },
-  { href: "/planner", label: "Planner", icon: "◷" },
-  { href: "/goals", label: "Goals", icon: "◎" },
-  { href: "/habits", label: "Habits", icon: "✦" },
-  { href: "/review", label: "Review", icon: "↺" },
-  { href: "/thoughts", label: "Thoughts", icon: "✎" },
-  { href: "/companion", label: "Companion", icon: "✧" },
+  { href: "/", label: "Today", icon: "☀", tour: "today" },
+  { href: "/planner", tour: "planner", label: "Planner", icon: "◷" },
+  { href: "/goals", tour: "goals", label: "Goals", icon: "◎" },
+  { href: "/habits", tour: "habits", label: "Habits", icon: "✦" },
+  { href: "/review", tour: "review", label: "Review", icon: "↺" },
+  { href: "/thoughts", tour: "thoughts", label: "Thoughts", icon: "✎" },
+  { href: "/companion", tour: "companion", label: "Companion", icon: "✧" },
 ];
 
 export function Nav({ missed }: { missed: number }) {
@@ -23,6 +23,7 @@ export function Nav({ missed }: { missed: number }) {
           <Link
             key={l.href}
             href={l.href}
+            data-tour={l.tour}
             className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 transition ${
               active
                 ? "bg-[image:var(--grad)] text-[var(--on-grad)] shadow-[var(--btn-shadow)]"
