@@ -10,11 +10,10 @@ export default async function HqLayout({ children }: LayoutProps<"/">) {
   const missed = await missedTasks(await today());
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pb-16 sm:px-6">
-      <header className="sticky top-0 z-10 -mx-4 mb-8 border-b border-[var(--line)] bg-[var(--background)]/75 px-4 pt-4 backdrop-blur-xl sm:-mx-6 sm:px-6">
+      <header className="sticky top-0 z-10 -mx-4 mb-6 bg-[var(--hero-bg)] px-4 pt-4 text-[var(--hero-fg)] sm:-mx-6 sm:px-6">
         <div className="mb-3 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="icon-badge bg-[image:var(--grad)] font-serif text-sm font-bold shadow-md">HQ</span>
-            <span className="whitespace-nowrap font-serif text-xl font-semibold">My Life <span className="grad-text">HQ</span></span>
+            <span className="whitespace-nowrap font-serif text-2xl uppercase tracking-wide">My Life <i>HQ</i></span>
           </Link>
           <div className="flex items-center gap-3 text-sm font-medium">
             <TourButton />
@@ -25,7 +24,7 @@ export default async function HqLayout({ children }: LayoutProps<"/">) {
           missed={missed.length}
           signOut={
             <form action={logout}>
-              <button className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left hover:bg-[var(--accent-soft)]"><span aria-hidden className="w-4 text-center">⎋</span>Sign out</button>
+              <button className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-[var(--accent-soft)]"><span aria-hidden className="w-4 text-center">⎋</span>Sign out</button>
             </form>
           }
         />

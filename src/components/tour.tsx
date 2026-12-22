@@ -102,7 +102,7 @@ export function Tour() {
   if (phase === "intro" || phase === "outro") {
     const intro = phase === "intro";
     return (
-      <div className="tour-backdrop fixed inset-0 z-50 grid place-items-center bg-[#2a0612]/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={intro ? "Welcome" : "Tour complete"}>
+      <div className="tour-backdrop fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={intro ? "Welcome" : "Tour complete"}>
         <div className="tour-pop card relative w-full max-w-md overflow-hidden p-8 text-center">
           <div className="pointer-events-none absolute inset-0 bg-[image:var(--grad-soft)] opacity-70" />
           {!intro && <Confetti />}
@@ -163,7 +163,7 @@ export function Tour() {
           style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 }}
         />
       ) : (
-        <div className="fixed inset-0 bg-[#2a0612]/70" />
+        <div className="fixed inset-0 bg-black/70" />
       )}
       <div className="fixed inset-0" onClick={next} aria-hidden />
       <div key={i} className="tour-pop card fixed p-5" style={cardStyle}>
@@ -192,7 +192,7 @@ export function Tour() {
 }
 
 function Confetti() {
-  const colors = ["#670626", "#b83a5e", "#b8843f", "#5d7656", "#4a6688", "#7b3f73", "#f7f1ea"];
+  const colors = ["#111111", "#e4dbcb", "#a38e69", "#ffffff", "#6d675e", "#cfc4b0", "#2d2d2d"];
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden>
       {Array.from({ length: 28 }, (_, n) => (

@@ -47,35 +47,38 @@ export default async function Today({ searchParams }: PageProps<"/">) {
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <header>
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] muted">{prettyDate(day)}</p>
-        <h1 className="mt-1 font-serif text-4xl font-semibold">{hello}{firstName ? `, ${firstName}` : ""}.</h1>
-        <p className="mt-1 muted">
-          {total === 0 ? "Plan your day, keep your habits, and grow a little every day." : `${done.length} of ${total} things done today${done.length === total ? ". Well done!" : ". Keep going."}`}
+      <header className="card-grad text-center">
+        <p className="eyebrow opacity-70">{prettyDate(day)}</p>
+        <h1 className="mt-3 font-serif text-4xl sm:text-5xl">{hello}{firstName ? `, ${firstName}` : ""}</h1>
+        <p className="tagline mt-2 text-lg opacity-90 sm:text-xl">
+          {total === 0 ? "plan your day, keep your habits & grow a little every day" : `${done.length} of ${total} done today${done.length === total ? ". Well done." : ". Keep going."}`}
         </p>
         {vision && next === -1 && (
-          <p className="mt-3 rounded-2xl bg-[var(--accent-soft)] px-4 py-3 text-sm"><span aria-hidden>📍</span> <i>{vision.length > 160 ? vision.slice(0, 160) + "…" : vision}</i></p>
+          <p className="mx-auto mt-5 max-w-md border-t border-white/20 pt-4 text-sm opacity-85"><span className="eyebrow mr-2 opacity-70">Where I&apos;m heading</span><span className="tagline">{vision.length > 160 ? vision.slice(0, 160) + "…" : vision}</span></p>
         )}
       </header>
+      <div className="beige-band -mt-3 flex justify-between gap-2 px-4 py-3 font-serif text-xs uppercase sm:text-base sm:tracking-wide" aria-hidden>
+        {["Faith", "Mind", "Health", "Work", "Money", "Self"].map((w) => <span key={w} className="whitespace-nowrap">{w}</span>)}
+      </div>
       <Notice text={sp.notice} />
 
       {next !== -1 && (
         <section className="card-grad">
           <div className="relative z-[1]">
             <div className="flex items-center justify-between">
-              <h2 className="font-serif text-2xl font-semibold">Start here</h2>
-              <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">{stepsDone} of 3</span>
+              <h2 className="h2">Start here</h2>
+              <span className="eyebrow">{stepsDone} of 3</span>
             </div>
-            <p className="mt-1 text-sm text-[#f7f1ea]/85">Three small steps to set up your space. It takes about two minutes.</p>
+            <p className="tagline mt-1 opacity-85">Three small steps to set up your space. It takes about two minutes.</p>
             <ol className="mt-4 space-y-2">
               {steps.map((s, i) => (
-                <li key={s.label} className={`flex items-center gap-3 rounded-2xl px-3 py-2 ${i === next ? "bg-white/20" : ""}`}>
-                  <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold ${s.done ? "bg-[#f7f1ea] text-[#670626]" : "border border-white/60"}`}>{s.done ? "✓" : i + 1}</span>
+                <li key={s.label} className={`flex items-center gap-3 px-3 py-2 ${i === next ? "bg-white/10" : ""}`}>
+                  <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold ${s.done ? "bg-[var(--hero-fg)] text-[var(--hero-bg)]" : "border border-current opacity-80"}`}>{s.done ? "✓" : i + 1}</span>
                   <span className={s.done ? "line-through opacity-70" : "font-semibold"}>{s.label}</span>
                 </li>
               ))}
             </ol>
-            <div className="mt-4 rounded-2xl bg-[var(--surface-solid)] p-4 text-[var(--foreground)]">
+            <div className="mt-4 bg-[var(--surface-solid)] p-4 text-[var(--foreground)]">
               {next === 0 && (
                 <form action={saveLifeVision} className="space-y-2">
                   <input type="hidden" name="back" value="/" />
