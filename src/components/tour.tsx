@@ -192,7 +192,7 @@ export function Tour() {
 }
 
 function Confetti() {
-  const colors = ["#111111", "#e4dbcb", "#a38e69", "#ffffff", "#6d675e", "#cfc4b0", "#2d2d2d"];
+  const colors = ["#1c1f3f", "#e2d3ec", "#8b72ab", "#ffffff", "#c9b2e2", "#f3d9ea", "#5e4b88"];
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden>
       {Array.from({ length: 28 }, (_, n) => (
