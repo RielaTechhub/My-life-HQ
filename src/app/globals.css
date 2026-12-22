@@ -2,35 +2,41 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-/* Midnight navy, muted purple, lilac and pale lavender */
+/* Aurora night: midnight navy page, lilac headings, lavender and purple panels */
 :root {
-  color-scheme: light;
-  --ivory: #fbf8fc;
-  --beige: #e2d3ec;
-  --background: #f6f1f8;
-  --surface: #fdfbfe;
-  --surface-solid: #fdfbfe;
-  --foreground: #1c1f3f;
-  --muted: #6c6784;
-  --line: #e3d8ea;
-  --accent: #6e5596;
-  --accent-soft: #eee4f4;
-  --warn: #a2477a;
-  --warn-soft: #f6e4ee;
+  color-scheme: dark;
+  --ivory: #f5eef7;
+  --beige: #e0d2e4;
+  --background: #1a2046;
+  --surface: #232a57;
+  --surface-solid: #232a57;
+  --foreground: #ece2f2;
+  --heading: #cdb4e4;
+  --muted: #aaa1c9;
+  --line: #3a416f;
+  --accent: #cdb4e4;
+  --accent-soft: #2b3263;
+  --warn: #e8a9cb;
+  --warn-soft: #3b2a4f;
   --on-grad: #ffffff;
-  --tone-1: #1c1f3f;
-  --tone-2: #3b3566;
-  --tone-3: #8b72ab;
-  --tone-4: #b59ccc;
-  --tone-5: #5a5a7a;
-  --grad: linear-gradient(140deg, #1b1f44 0%, #2f2c5e 55%, #5e4b88 100%);
-  --grad-soft: linear-gradient(120deg, #eee4f4 0%, #f7eff6 100%);
-  --hero-bg: #1b1f44;
-  --hero-fg: #f4ecf8;
-  --btn-bg: #1c1f3f;
-  --btn-fg: #ffffff;
-  --badge-bg: #6e5596;
-  --badge-fg: #ffffff;
+  --tone-1: #cdb4e4;
+  --tone-2: #b39bd3;
+  --tone-3: #8f7cb8;
+  --tone-4: #dcbccd;
+  --tone-5: #7d78a3;
+  --aurora:
+    radial-gradient(120% 90% at 15% 0%, rgb(202 158 194 / .38), transparent 55%),
+    radial-gradient(90% 80% at 85% 5%, rgb(126 104 196 / .5), transparent 55%),
+    radial-gradient(100% 70% at 70% 100%, rgb(46 104 128 / .35), transparent 60%),
+    linear-gradient(160deg, #161c3c 0%, #232a5a 60%, #3b3470 100%);
+  --grad: var(--aurora);
+  --grad-soft: linear-gradient(120deg, #2b3263 0%, #232a57 100%);
+  --hero-bg: #161c3c;
+  --hero-fg: #ece2f2;
+  --btn-bg: #cdb4e4;
+  --btn-fg: #1a2046;
+  --badge-bg: transparent;
+  --badge-fg: var(--accent);
   --glow-1: transparent;
   --glow-2: transparent;
   --glow-3: transparent;
@@ -38,32 +44,59 @@
   --btn-shadow: none;
 }
 
+/* Darker night for the dark switch: panels stay navy instead of lavender */
 [data-theme="dark"] {
-  color-scheme: dark;
-  --background: #12152e;
-  --surface: #1a1e3d;
-  --surface-solid: #1a1e3d;
-  --foreground: #efe7f5;
-  --muted: #a8a0c0;
-  --line: #2e3158;
-  --accent: #c9b2e2;
-  --accent-soft: #252a50;
-  --warn: #f0a8cf;
-  --warn-soft: #3a2240;
-  --on-grad: #ffffff;
-  --tone-1: #c9b2e2;
-  --tone-2: #b39bd3;
-  --tone-3: #9d86c0;
-  --tone-4: #e2c9e2;
-  --tone-5: #8e8aa8;
-  --grad: linear-gradient(140deg, #232858 0%, #3a3270 55%, #6a5598 100%);
-  --grad-soft: linear-gradient(120deg, #20244a 0%, #1a1e3d 100%);
-  --hero-bg: #0d1026;
-  --hero-fg: #efe7f5;
-  --btn-bg: #c9b2e2;
-  --btn-fg: #12152e;
-  --badge-bg: #8b72ab;
-  --badge-fg: #ffffff;
+  --background: #0f1431;
+  --surface: #1b2147;
+  --surface-solid: #1b2147;
+  --line: #2f3663;
+  --accent-soft: #232a55;
+  --hero-bg: #0c1029;
+}
+
+/* Lavender panels, like the poster's light sections */
+.card, .panel-light {
+  --surface: #e2d4e6;
+  --surface-solid: #f6f0f8;
+  --foreground: #33325c;
+  --heading: #3e3a66;
+  --muted: #625c84;
+  --line: #cbbad3;
+  --accent: #6c5a97;
+  --accent-soft: #d6c6dd;
+  --warn: #9c3f72;
+  --warn-soft: #f1dbe7;
+  --btn-bg: #262b55;
+  --btn-fg: #ecdff3;
+  --badge-fg: #6c5a97;
+  color: var(--foreground);
+}
+[data-theme="dark"] .card, [data-theme="dark"] .panel-light {
+  --surface: #1b2147;
+  --surface-solid: #232a57;
+  --foreground: #ece2f2;
+  --heading: #cdb4e4;
+  --muted: #aaa1c9;
+  --line: #333a68;
+  --accent: #cdb4e4;
+  --accent-soft: #2b3263;
+  --warn: #e8a9cb;
+  --warn-soft: #3b2a4f;
+  --btn-bg: #cdb4e4;
+  --btn-fg: #1a2046;
+  --badge-fg: #cdb4e4;
+}
+/* Aurora panels keep the night colours even inside a lavender area */
+.card-grad {
+  --surface-solid: #f6f0f8;
+  --foreground: #ece2f2;
+  --heading: #cdb4e4;
+  --muted: #b9aed2;
+  --line: rgb(255 255 255 / .18);
+  --accent: #cdb4e4;
+  --btn-bg: #cdb4e4;
+  --btn-fg: #1a2046;
+  --badge-fg: #cdb4e4;
 }
 
 @theme inline {
@@ -79,31 +112,32 @@ body {
   transition: background-color 0.25s, color 0.25s;
 }
 
-::selection { background: var(--beige); color: #1c1f3f; }
+::selection { background: #cdb4e4; color: #1a2046; }
 
 @layer components {
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 1.4rem;
+    border-radius: 22px;
+    padding: 1.5rem;
   }
   .card-grad {
     background: var(--hero-bg); background-image: var(--grad);
     color: var(--hero-fg);
-    border: none;
-    border-radius: 4px;
+    border: 1px solid rgb(205 180 228 / .25);
+    border-radius: 28px;
     padding: 1.75rem 1.5rem;
     position: relative;
     overflow: hidden;
   }
-  [data-theme="dark"] .card-grad { border: 1px solid #353a6a; }
+  .arch { border-radius: 999px 999px 28px 28px / 150px 150px 28px 28px; padding-top: 3rem; }
+  .aurora { background: var(--aurora); }
   .input {
     width: 100%;
     background: var(--surface-solid);
     border: 1px solid var(--line);
-    border-radius: 2px;
-    padding: 0.65rem 0.85rem;
+    border-radius: 14px;
+    padding: 0.65rem 0.95rem;
     font-size: 0.95rem;
     color: var(--foreground);
     transition: border-color 0.15s;
@@ -120,16 +154,14 @@ body {
     cursor: pointer;
     transition: background-color 0.15s, color 0.15s;
   }
-  .btn:hover { background: var(--foreground); color: var(--background); }
+  .btn:hover { background: var(--foreground); color: var(--surface); }
   .btn:disabled { opacity: 0.5; cursor: default; }
   .btn-primary { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
-  .btn-primary:hover { background: transparent; color: var(--foreground); }
-  .card-grad .btn-primary { background: var(--hero-fg); border-color: var(--hero-fg); color: var(--hero-bg); }
-  .card-grad .btn-primary:hover { background: transparent; color: var(--hero-fg); }
+  .btn-primary:hover { background: transparent; color: var(--foreground); border-color: var(--foreground); }
   .btn-sm { padding: 0.35rem 0.85rem; font-size: 0.64rem; }
   .label { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
   .eyebrow { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
-  .h2 { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.1; }
+  .h2 { color: var(--heading); font-family: var(--font-serif); font-size: 1.55rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.1; }
   .tagline { font-family: var(--font-serif); font-style: italic; font-size: 1.08em; }
   .muted { color: var(--muted); }
   .grad-text { color: inherit; font-style: italic; }
@@ -145,14 +177,15 @@ body {
   }
   .icon-badge {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 2rem; height: 2rem; border-radius: 2px; font-size: 1rem;
-    background: var(--badge-bg) !important; color: var(--badge-fg) !important; flex-shrink: 0;
+    width: 2rem; height: 2rem; border-radius: 999px; font-size: 0.95rem;
+    background: transparent !important; color: var(--badge-fg) !important; flex-shrink: 0;
+    border: 1px solid color-mix(in srgb, var(--badge-fg) 55%, transparent);
   }
-  .beige-band { background: var(--beige); color: #1c1f3f; }
+  .beige-band { background: #7a6d98; color: #f3eaf7; border-radius: 999px; }
   [data-theme="dark"] .beige-band { background: #3a3366; color: var(--foreground); }
 }
 
-h1.font-serif { text-transform: uppercase; font-weight: 400; letter-spacing: 0.05em; line-height: 1.05; }
+h1.font-serif { color: var(--heading); text-transform: uppercase; font-weight: 400; letter-spacing: 0.05em; line-height: 1.05; }
 
 @keyframes float-in {
   from { opacity: 0; transform: translateY(8px); }

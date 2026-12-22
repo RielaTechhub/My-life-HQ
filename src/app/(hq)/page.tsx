@@ -47,7 +47,7 @@ export default async function Today({ searchParams }: PageProps<"/">) {
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <header className="card-grad text-center">
+      <header className="card-grad arch text-center">
         <p className="eyebrow opacity-70">{prettyDate(day)}</p>
         <h1 className="mt-3 font-serif text-4xl sm:text-5xl">{hello}{firstName ? `, ${firstName}` : ""}</h1>
         <p className="tagline mt-2 text-lg opacity-90 sm:text-xl">
@@ -72,13 +72,13 @@ export default async function Today({ searchParams }: PageProps<"/">) {
             <p className="tagline mt-1 opacity-85">Three small steps to set up your space. It takes about two minutes.</p>
             <ol className="mt-4 space-y-2">
               {steps.map((s, i) => (
-                <li key={s.label} className={`flex items-center gap-3 px-3 py-2 ${i === next ? "bg-white/10" : ""}`}>
+                <li key={s.label} className={`flex items-center gap-3 rounded-full px-3 py-2 ${i === next ? "bg-white/10" : ""}`}>
                   <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold ${s.done ? "bg-[var(--hero-fg)] text-[var(--hero-bg)]" : "border border-current opacity-80"}`}>{s.done ? "✓" : i + 1}</span>
                   <span className={s.done ? "line-through opacity-70" : "font-semibold"}>{s.label}</span>
                 </li>
               ))}
             </ol>
-            <div className="mt-4 bg-[var(--surface-solid)] p-4 text-[var(--foreground)]">
+            <div className="panel-light mt-4 rounded-[20px] bg-[var(--surface)] p-4">
               {next === 0 && (
                 <form action={saveLifeVision} className="space-y-2">
                   <input type="hidden" name="back" value="/" />

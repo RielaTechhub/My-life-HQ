@@ -45,7 +45,7 @@ export function Nav({ missed, signOut }: { missed: number; signOut: React.ReactN
         <summary className={`${pill(moreActive)} cursor-pointer list-none`}>
           More{missed > 0 && <span className="ml-0.5 rounded-full bg-[var(--warn)] px-1.5 text-xs text-[#f7f1ea]">{missed}</span>} ▾
         </summary>
-        <div className="absolute right-0 z-20 mt-2 w-60 border border-[var(--line)] bg-[var(--surface-solid)] p-2 text-sm normal-case tracking-normal text-[var(--foreground)] shadow-lg">
+        <div className="panel-light absolute right-0 z-20 mt-2 w-60 rounded-[18px] border border-[var(--line)] bg-[var(--surface)] p-2 text-sm normal-case tracking-normal text-[var(--foreground)] shadow-lg">
           {MORE.map((l) => (
             <Link key={l.href} href={l.href} className={`flex items-center gap-2 px-3 py-2 ${isActive(l.href) ? "bg-[var(--accent-soft)]" : "hover:bg-[var(--accent-soft)]"}`}>
               <span aria-hidden className="w-4 text-center">{l.icon}</span>

@@ -10,10 +10,10 @@ export default async function HqLayout({ children }: LayoutProps<"/">) {
   const missed = await missedTasks(await today());
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pb-16 sm:px-6">
-      <header className="sticky top-0 z-10 -mx-4 mb-6 bg-[var(--hero-bg)] px-4 pt-4 text-[var(--hero-fg)] sm:-mx-6 sm:px-6">
+      <header className="sticky top-0 z-10 -mx-4 mb-6 aurora bg-[var(--hero-bg)] px-4 pt-4 text-[var(--hero-fg)] sm:-mx-6 sm:px-6">
         <div className="mb-3 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="whitespace-nowrap font-serif text-2xl uppercase tracking-wide">My Life <i>HQ</i></span>
+            <span className="whitespace-nowrap font-serif text-2xl uppercase tracking-[0.12em] text-[var(--heading)]">My Life <i>HQ</i></span>
           </Link>
           <div className="flex items-center gap-3 text-sm font-medium">
             <TourButton />
