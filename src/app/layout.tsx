@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
-import { Montserrat, Bodoni_Moda } from "next/font/google";
+import { Jost, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { RegisterServiceWorker } from "@/components/pwa";
 
-const sans = Montserrat({ variable: "--font-sans", subsets: ["latin"] });
-const serif = Bodoni_Moda({ variable: "--font-serif", subsets: ["latin"], style: ["normal", "italic"] });
+const sans = Jost({ variable: "--font-sans", subsets: ["latin"] });
+const serif = Cormorant_Garamond({ variable: "--font-serif", subsets: ["latin"], weight: ["300", "400", "500", "600"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: "My Life HQ",
