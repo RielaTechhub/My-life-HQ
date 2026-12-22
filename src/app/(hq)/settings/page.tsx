@@ -4,6 +4,8 @@ import { getTimeZone } from "@/lib/dates";
 import { Notice, PageHeader } from "@/components/ui";
 import { DeviceSettings } from "@/components/device-settings";
 import { ReplayTour } from "@/components/tour";
+import { CompanionSettings } from "@/components/companion/settings-section";
+import { myCompanion } from "@/lib/companion-server";
 import { cookies } from "next/headers";
 import { currentUser } from "@/lib/auth";
 import { getSetting, q } from "@/lib/db";
@@ -24,6 +26,7 @@ export default async function Settings({ searchParams }: PageProps<"/settings">)
   const access = await getAiAccess();
   const tz = await getTimeZone();
   const me = await currentUser();
+  const look = await myCompanion();
   const flash = (await cookies()).get("lhq_flash")?.value;
   const [members, signupsOpen, invite] = me.is_admin
     ? await Promise.all([
@@ -44,6 +47,7 @@ export default async function Settings({ searchParams }: PageProps<"/settings">)
           <button className="btn">Save</button>
         </form>
       </section>
+      <CompanionSettings look={look} />
       {me.is_admin && (
         <section className="card" id="members">
           <h2 className="h2">Members</h2>

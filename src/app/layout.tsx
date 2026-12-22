@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
-import { Jost, Cormorant_Garamond } from "next/font/google";
+import { Nunito, Lora } from "next/font/google";
 import "./globals.css";
 import { RegisterServiceWorker } from "@/components/pwa";
 
-const sans = Jost({ variable: "--font-sans", subsets: ["latin"] });
-const serif = Cormorant_Garamond({ variable: "--font-serif", subsets: ["latin"], weight: ["300", "400", "500", "600"], style: ["normal", "italic"] });
+const sans = Nunito({ variable: "--font-sans", subsets: ["latin"] });
+const serif = Lora({ variable: "--font-serif", subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: "My Life HQ",
@@ -20,8 +20,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#1b1f44" },
-    { media: "(prefers-color-scheme: dark)", color: "#12152e" },
+    { media: "(prefers-color-scheme: light)", color: "#0c1a36" },
+    { media: "(prefers-color-scheme: dark)", color: "#070f22" },
   ],
 };
 

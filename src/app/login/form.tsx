@@ -17,6 +17,15 @@ export function LoginForm({ signupsOpen, needsCode }: { signupsOpen: boolean; ne
     return (
       <form action={withTz(signupAction)} className="mt-8 space-y-3">
         <div><label className="label" htmlFor="name">Your name</label><input id="name" name="name" required className="input" autoComplete="name" autoFocus /></div>
+        <fieldset>
+          <legend className="label">Gender</legend>
+          <div className="flex flex-wrap gap-4 text-sm">
+            {[["female", "Female"], ["male", "Male"], ["unspecified", "Prefer not to say"]].map(([v, l]) => (
+              <label key={v} className="flex items-center gap-1.5"><input type="radio" name="gender" value={v} defaultChecked={v === "unspecified"} /> {l}</label>
+            ))}
+          </div>
+          <p className="mt-1 text-xs muted">Used to pick your AI companion. You can change your companion any time.</p>
+        </fieldset>
         <div><label className="label" htmlFor="su-email">Email</label><input id="su-email" name="email" type="email" required className="input" autoComplete="email" /></div>
         <div><label className="label" htmlFor="su-password">Password</label><input id="su-password" name="password" type="password" required minLength={10} className="input" autoComplete="new-password" placeholder="At least 10 characters" /></div>
         {needsCode && <div><label className="label" htmlFor="code">Invite code</label><input id="code" name="code" required className="input" autoComplete="off" /></div>}

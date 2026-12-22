@@ -12,11 +12,11 @@ const MAIN = [
 ];
 
 const MORE = [
-  { href: "/goals", label: "Goals and vision", icon: "◎" },
-  { href: "/habits", label: "Habits", icon: "✦" },
-  { href: "/review", label: "Review", icon: "↺" },
-  { href: "/thoughts", label: "Thoughts", icon: "✎" },
-  { href: "/settings", label: "Settings", icon: "⚙" },
+  { href: "/goals", label: "Goals and vision", icon: "◎", tour: "more-goals" },
+  { href: "/habits", label: "Habits", icon: "✦", tour: "more-habits" },
+  { href: "/review", label: "Review", icon: "↺", tour: "more-review" },
+  { href: "/thoughts", label: "Thoughts", icon: "✎", tour: "more-thoughts" },
+  { href: "/settings", label: "Settings", icon: "⚙", tour: "more-settings" },
 ];
 
 export function Nav({ missed, signOut }: { missed: number; signOut: React.ReactNode }) {
@@ -47,7 +47,7 @@ export function Nav({ missed, signOut }: { missed: number; signOut: React.ReactN
         </summary>
         <div className="panel-light absolute right-0 z-20 mt-2 w-60 rounded-[18px] border border-[var(--line)] bg-[var(--surface)] p-2 text-sm normal-case tracking-normal text-[var(--foreground)] shadow-lg">
           {MORE.map((l) => (
-            <Link key={l.href} href={l.href} className={`flex items-center gap-2 px-3 py-2 ${isActive(l.href) ? "bg-[var(--accent-soft)]" : "hover:bg-[var(--accent-soft)]"}`}>
+            <Link key={l.href} href={l.href} data-tour={l.tour} className={`flex items-center gap-2 px-3 py-2 ${isActive(l.href) ? "bg-[var(--accent-soft)]" : "hover:bg-[var(--accent-soft)]"}`}>
               <span aria-hidden className="w-4 text-center">{l.icon}</span>
               {l.label}
               {l.href === "/review" && missed > 0 && <span className="ml-auto rounded-full bg-[var(--warn)] px-1.5 text-xs text-[#f7f1ea]">{missed}</span>}

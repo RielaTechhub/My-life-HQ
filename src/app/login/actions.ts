@@ -1,5 +1,6 @@
 "use server";
 
+import { defaultCompanion } from "@/lib/companion";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSetting, q } from "@/lib/db";
@@ -67,6 +68,12 @@ export async function signup(_prev: string | null, fd: FormData) {
   const [user] = await q<{ id: number }>(
     "INSERT INTO users (email, name, password_hash) VALUES ($1, $2, $3) RETURNING id",
     [email, name, hashPassword(password)],
+  );
+  const g = clean(fd, "gender");
+  const gender = g === "female" || g === "male" ? g : "unspecified";
+  await q(
+    "INSERT INTO user_settings (user_id, key, value) VALUES ($1, 'gender', $2::jsonb), ($1, 'companion', $3::jsonb) ON CONFLICT (user_id, key) DO NOTHING",
+    [user.id, JSON.stringify(gender), JSON.stringify(defaultCompanion(gender))],
   );
   await startSession(user.id, clean(fd, "tz"));
   redirect("/");

@@ -8,7 +8,7 @@ export function TaskItem({ task, showDate = false }: { task: Task; showDate?: bo
   const done = task.status === "done";
   return (
     <li className="flex items-start gap-3 py-3">
-      <form action={setTaskStatus}>
+      <form action={setTaskStatus} data-react={done ? undefined : "task-done"}>
         <input type="hidden" name="id" value={task.id} />
         <input type="hidden" name="status" value={done ? "open" : "done"} />
         <button

@@ -57,7 +57,7 @@ export default async function Today({ searchParams }: PageProps<"/">) {
           <p className="mx-auto mt-5 max-w-md border-t border-white/20 pt-4 text-sm opacity-85"><span className="eyebrow mr-2 opacity-70">Where I&apos;m heading</span><span className="tagline">{vision.length > 160 ? vision.slice(0, 160) + "…" : vision}</span></p>
         )}
       </header>
-      <div className="beige-band -mt-3 flex justify-between gap-2 px-4 py-3 font-serif text-xs uppercase sm:text-base sm:tracking-wide" aria-hidden>
+      <div className="beige-band -mt-3 flex justify-between gap-2 px-4 py-3 font-serif text-xs font-semibold sm:text-base" aria-hidden>
         {["Faith", "Mind", "Health", "Work", "Money", "Self"].map((w) => <span key={w} className="whitespace-nowrap">{w}</span>)}
       </div>
       <Notice text={sp.notice} />
@@ -142,7 +142,7 @@ export default async function Today({ searchParams }: PageProps<"/">) {
               const on = h.days.includes(day);
               return (
                 <li key={h.id}>
-                  <form action={toggleHabit}>
+                  <form action={toggleHabit} data-react={on ? undefined : "habit-done"}>
                     <input type="hidden" name="id" value={h.id} />
                     <input type="hidden" name="day" value={day} />
                     <button className={`rounded-full border px-4 py-2 text-sm font-medium transition ${on ? "border-transparent bg-[image:var(--grad)] text-[var(--on-grad)]" : "border-[var(--line)] hover:border-[var(--accent)]"}`}>

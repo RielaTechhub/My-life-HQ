@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { saveQuizResult } from "../actions";
+import { react } from "@/components/companion/root";
 import type { QuizItem } from "@/lib/learning";
 
 type Set = { id: string; label: string; hint: string; pick: (all: QuizItem[]) => QuizItem[] };
@@ -55,6 +56,7 @@ export function Quiz({ all, today, categories }: { all: QuizItem[]; today: QuizI
     const total = items.length;
     const kind = setId ?? "mixed";
     setI(items.length);
+    react(final === total ? "achievement" : "quiz-done");
     startSaving(() => saveQuizResult(kind, final, total));
   }
 
