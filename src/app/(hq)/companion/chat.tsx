@@ -117,10 +117,10 @@ export function Chat({ initialInput = "", initialMode = "companion" }: { initial
           <button
             key={m.id}
             onClick={() => setMode(m.id)}
-            className={`rounded-2xl border p-3 text-left transition ${mode === m.id ? "border-transparent bg-[image:var(--grad)] text-[#f7f1ea] shadow-lg" : "border-[var(--line)] bg-[var(--surface)] hover:border-[var(--accent)]"}`}
+            className={`border p-3 text-left transition ${mode === m.id ? "border-transparent bg-[image:var(--grad)] text-[var(--on-grad)] shadow-lg" : "border-[var(--line)] bg-[var(--surface)] hover:border-[var(--accent)]"}`}
           >
             <div className="font-medium">{m.label}</div>
-            <div className={`text-xs ${mode === m.id ? "text-[#f7f1ea]/80" : "muted"}`}>{m.hint}</div>
+            <div className={`text-xs ${mode === m.id ? "text-[var(--on-grad)] opacity-80" : "muted"}`}>{m.hint}</div>
           </button>
         ))}
       </div>
@@ -130,12 +130,12 @@ export function Chat({ initialInput = "", initialMode = "companion" }: { initial
           <div className="space-y-2">
             <p className="text-sm muted">Try one of these, or write your own:</p>
             {STARTERS[mode].map((s) => (
-              <button key={s} className="btn btn-sm mr-2" onClick={() => send(s)}>{s}</button>
+              <button key={s} className="btn btn-sm mb-2 mr-2 !text-left !text-xs !normal-case !tracking-normal" onClick={() => send(s)}>{s}</button>
             ))}
           </div>
         )}
         {messages.map((m) => (
-          <div key={m.id} className={m.role === "user" ? "ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[image:var(--grad)] px-4 py-2 text-[#f7f1ea]" : "max-w-[95%] rounded-2xl rounded-bl-md bg-[var(--accent-soft)] px-4 py-3"}>
+          <div key={m.id} className={m.role === "user" ? "ml-auto max-w-[85%] bg-[image:var(--grad)] px-4 py-2 text-[var(--on-grad)]" : "max-w-[95%] bg-[var(--accent-soft)] px-4 py-3"}>
             {m.parts.map((p, i) => p.type === "text" ? <div key={i} className="whitespace-pre-wrap leading-relaxed">{p.text}</div> : null)}
             {m.role === "assistant" && (voiceOk.speak || naturalVoice) && !(busy && m.id === messages[messages.length - 1]?.id) && (
               <button
@@ -175,7 +175,7 @@ export function Chat({ initialInput = "", initialMode = "companion" }: { initial
             onClick={toggleListening}
             aria-label={listening ? "Stop listening" : "Speak your message"}
             title={listening ? "Stop listening" : "Speak your message"}
-            className={`flex h-auto w-12 shrink-0 items-center justify-center rounded-xl border text-xl transition ${listening ? "animate-pulse border-transparent bg-[image:var(--grad)] text-[#f7f1ea]" : "border-[var(--line)] bg-[var(--surface-solid)] hover:border-[var(--tone-3)]"}`}
+            className={`flex h-auto w-12 shrink-0 items-center justify-center rounded-xl border text-xl transition ${listening ? "animate-pulse border-transparent bg-[image:var(--grad)] text-[var(--on-grad)]" : "border-[var(--line)] bg-[var(--surface-solid)] hover:border-[var(--tone-3)]"}`}
           >
             🎙
           </button>

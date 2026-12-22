@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
-import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
+import { Montserrat, Bodoni_Moda } from "next/font/google";
 import "./globals.css";
 import { RegisterServiceWorker } from "@/components/pwa";
 
-const sans = Plus_Jakarta_Sans({ variable: "--font-sans", subsets: ["latin"] });
-const serif = Fraunces({ variable: "--font-serif", subsets: ["latin"] });
+const sans = Montserrat({ variable: "--font-sans", subsets: ["latin"] });
+const serif = Bodoni_Moda({ variable: "--font-serif", subsets: ["latin"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: "My Life HQ",
@@ -20,8 +20,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f1ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#16040a" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
   ],
 };
 

@@ -15,49 +15,24 @@ type Step = { target?: string; icon: string; title: string; body: string; tip?: 
 
 const STEPS: Step[] = [
   {
-    target: "today", icon: "☀", title: "Today: your home base",
-    body: "Each morning starts here. You'll see where you're heading (your vision), your top priorities, a quote of the day, a Bible verse with its meaning and a study question, and how balanced your week is across the six pillars.",
-    tip: "Pick no more than 3 major priorities a day. Focus beats a long list.",
+    target: "today", icon: "☀", title: "Today: start here each day",
+    body: "See what you planned for today, tick off your habits, and read a short verse, quote or word. New here? Follow the three “Start here” steps.",
   },
   {
-    target: "planner", icon: "◷", title: "Planner: plan your days",
-    body: "Add tasks for a day, give each one a pillar and mark the big ones as major priorities. Open a task to break it into steps or run a focus timer.",
-    tip: "Not sure when? Put it in Someday and plan it later.",
+    target: "planner", icon: "◷", title: "Plan: look ahead",
+    body: "Add things for later days and break big tasks into small steps.",
   },
   {
-    target: "goals", icon: "◎", title: "Goals: where you're heading",
-    body: "Write your life vision, then set goals from long-term down to this week across the six pillars. For each goal, describe where you want to be when it's achieved. You'll be reminded of it every day.",
+    target: "learn", icon: "❖", title: "Learn: a little every day",
+    body: "A new word, a short lesson and a two-minute quiz to keep your mind sharp.",
   },
   {
-    target: "habits", icon: "✦", title: "Habits: small daily wins",
-    body: "Add the habits you want to build and tick them off each day. Your streaks grow as you stay consistent.",
+    target: "companion", icon: "✧", title: "Companion: talk it through",
+    body: "Chat with your AI mentor to plan, reflect or learn. You can speak instead of typing and listen to the answers.",
   },
   {
-    target: "review", icon: "↺", title: "Review: no silent rollover",
-    body: "Missed tasks don't quietly move to tomorrow. They wait here until you decide: reschedule, break it down, cancel or excuse. End the day with a short reflection.",
-    tip: "The number on this tab shows how many tasks need your decision.",
-  },
-  {
-    target: "learn", icon: "❖", title: "Learn: grow your mind",
-    body: "Every day you get a new word with its meaning, a short lesson, and things worth knowing about science, history, politics, money, society and more. Then test yourself with quizzes. Your scores are saved.",
-    tip: "Try today's quiz: it only takes two minutes.",
-  },
-  {
-    target: "thoughts", icon: "✎", title: "Thoughts: clear your mind",
-    body: "Jot down ideas, worries and insights the moment they come. Sort them later, flag the important ones, or turn one into a task with one tap.",
-  },
-  {
-    target: "companion", icon: "✧", title: "Companion: your AI mentor",
-    body: "Talk through your day, plan, reflect or ask for encouragement. Tap the mic to speak instead of typing, and tap 🔊 Listen to hear the answer in a natural voice.",
-    tip: "Turn on \u201cRead answers aloud\u201d to hear every reply automatically.",
-  },
-  {
-    target: "theme", icon: "☾", title: "Light or dark",
-    body: "Switch between the warm ivory light mode and the deep cherry dark mode whenever you like.",
-  },
-  {
-    target: "settings", icon: "⚙", title: "Settings: make it yours",
-    body: "Install My Life HQ on your phone's home screen, turn on notifications, choose what the companion may see and change your password. You can replay this tour from here too.",
+    target: "more", icon: "▾", title: "More, when you want it",
+    body: "Goals, habits, reviews, notes and settings live here. Explore them whenever you’re ready. You don’t need them on day one.",
   },
 ];
 
@@ -127,7 +102,7 @@ export function Tour() {
   if (phase === "intro" || phase === "outro") {
     const intro = phase === "intro";
     return (
-      <div className="tour-backdrop fixed inset-0 z-50 grid place-items-center bg-[#2a0612]/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={intro ? "Welcome" : "Tour complete"}>
+      <div className="tour-backdrop fixed inset-0 z-50 grid place-items-center bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={intro ? "Welcome" : "Tour complete"}>
         <div className="tour-pop card relative w-full max-w-md overflow-hidden p-8 text-center">
           <div className="pointer-events-none absolute inset-0 bg-[image:var(--grad-soft)] opacity-70" />
           {!intro && <Confetti />}
@@ -151,8 +126,8 @@ export function Tour() {
           </h2>
           <p className="tour-rise relative mt-3 muted" style={{ animationDelay: ".55s" }}>
             {intro
-              ? "Your private space to plan your days, grow across six pillars of life and stay honest with yourself. Let me show you around. It takes about a minute."
-              : "Start small: choose today's 3 priorities in the Planner, tick a habit and say hello to your Companion. You can replay this tour any time from Settings or the ? button."}
+              ? "Your private space to plan your day, build good habits and grow a little every day. Here’s a quick look around: five short steps."
+              : "Start small: follow the “Start here” steps on Today. You can replay this tour any time with the ? button."}
           </p>
           <div className="tour-rise relative mt-7 flex justify-center gap-3" style={{ animationDelay: ".75s" }}>
             {intro ? (
@@ -188,7 +163,7 @@ export function Tour() {
           style={{ top: rect.top - pad, left: rect.left - pad, width: rect.width + pad * 2, height: rect.height + pad * 2 }}
         />
       ) : (
-        <div className="fixed inset-0 bg-[#2a0612]/70" />
+        <div className="fixed inset-0 bg-black/70" />
       )}
       <div className="fixed inset-0" onClick={next} aria-hidden />
       <div key={i} className="tour-pop card fixed p-5" style={cardStyle}>
@@ -217,7 +192,7 @@ export function Tour() {
 }
 
 function Confetti() {
-  const colors = ["#670626", "#b83a5e", "#b8843f", "#5d7656", "#4a6688", "#7b3f73", "#f7f1ea"];
+  const colors = ["#111111", "#e4dbcb", "#a38e69", "#ffffff", "#6d675e", "#cfc4b0", "#2d2d2d"];
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden>
       {Array.from({ length: 28 }, (_, n) => (
