@@ -14,18 +14,21 @@ export default async function HqLayout({ children }: LayoutProps<"/">) {
         <div className="mb-3 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
             <span className="icon-badge bg-[image:var(--grad)] font-serif text-sm font-bold shadow-md">HQ</span>
-            <span className="hidden whitespace-nowrap font-serif text-xl font-semibold min-[440px]:inline">My Life <span className="grad-text">HQ</span></span>
+            <span className="whitespace-nowrap font-serif text-xl font-semibold">My Life <span className="grad-text">HQ</span></span>
           </Link>
-          <div className="flex items-center gap-3 whitespace-nowrap text-sm font-medium sm:gap-4">
+          <div className="flex items-center gap-3 text-sm font-medium">
             <TourButton />
             <span data-tour="theme" className="inline-flex"><ThemeToggle /></span>
-            <Link href="/settings" data-tour="settings" className="muted hover:text-[var(--accent)]">Settings</Link>
-            <form action={logout}>
-              <button className="muted hover:text-[var(--accent)]">Sign out</button>
-            </form>
           </div>
         </div>
-        <Nav missed={missed.length} />
+        <Nav
+          missed={missed.length}
+          signOut={
+            <form action={logout}>
+              <button className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left hover:bg-[var(--accent-soft)]"><span aria-hidden className="w-4 text-center">⎋</span>Sign out</button>
+            </form>
+          }
+        />
       </header>
       <main className="flex-1">{children}</main>
       <Tour />

@@ -1,178 +1,213 @@
 import Link from "next/link";
-import { captureThought, createTask, saveDailyReview, toggleHabit } from "./actions";
-import { doneToday, goals, habits, lifeVision, metrics, missedTasks, todaysTasks } from "@/lib/data";
-import { LearnToday, VisionCard, WordForToday } from "@/components/inspiration";
+import { captureThought, createHabit, createTask, saveDailyReview, saveLifeVision, toggleHabit } from "./actions";
+import { doneToday, habits, lifeVision, metrics, missedTasks, todaysTasks } from "@/lib/data";
 import { getTimeZone, greeting, prettyDate, today } from "@/lib/dates";
 import { q } from "@/lib/db";
 import { currentUser, uid } from "@/lib/auth";
 import { PILLARS } from "@/lib/pillars";
 import { challengeFor } from "@/lib/prompts";
+import { quoteFor, verseFor } from "@/lib/inspiration";
+import { wordFor } from "@/lib/learning";
 import { TaskItem } from "@/components/task-item";
 import { FocusTimer } from "@/components/focus-timer";
-import { Empty, GoalSelect, Notice, PillarSelect, SectionTitle, Stat } from "@/components/ui";
-import { ProgressRing } from "@/components/progress-ring";
+import { InspirationTabs } from "@/components/inspiration-tabs";
+import { Notice, SectionTitle, Stat } from "@/components/ui";
 
-export default async function Dashboard({ searchParams }: PageProps<"/">) {
+export default async function Today({ searchParams }: PageProps<"/">) {
   const sp = await searchParams;
   const day = await today();
   const tz = await getTimeZone();
   const me = await currentUser();
-  const [tasks, missed, done, goalList, habitList, m, hello, [review], vision] = await Promise.all([
+  const u = await uid();
+  const [tasks, missed, done, habitList, hello, [review], vision, [counts]] = await Promise.all([
     todaysTasks(day),
     missedTasks(day),
     doneToday(day, tz),
-    goals(),
     habits(day),
-    metrics(day),
     greeting(),
-    q<{ morning_intention: string | null }>("SELECT morning_intention FROM daily_reviews WHERE day = $1 AND user_id = $2", [day, await uid()]),
+    q<{ morning_intention: string | null }>("SELECT morning_intention FROM daily_reviews WHERE day = $1 AND user_id = $2", [day, u]),
     lifeVision(),
+    q<{ tasks: number }>("SELECT count(*)::int AS tasks FROM tasks WHERE user_id = $1", [u]),
   ]);
-  const majors = tasks.filter((t) => t.priority === "major");
-  const secondary = tasks.filter((t) => t.priority !== "major");
-  const minutes = tasks.reduce((s, t) => s + (t.duration_min ?? 0), 0);
-  const maxPillar = Math.max(1, ...Object.values(m.pillarDone));
+  const firstName = me.name ? me.name.split(" ")[0] : "";
+  const total = tasks.length + done.length;
+
+  // "Start here": three simple first steps for a new member. Hidden once all are done.
+  const steps = [
+    { done: !!vision, label: "Write where you want to be" },
+    { done: counts.tasks > 0, label: "Add one thing to do today" },
+    { done: habitList.length > 0, label: "Pick one daily habit" },
+  ];
+  const stepsDone = steps.filter((s) => s.done).length;
+  const next = steps.findIndex((s) => !s.done);
+
+  const verse = verseFor(day);
+  const quote = quoteFor(day);
+  const word = wordFor(day);
 
   return (
-    <div className="space-y-6">
-      <section className="card-grad">
-        <div className="relative z-[1] grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#f7f1ea]/75">{prettyDate(day)}</p>
-            <h1 className="mt-1 font-serif text-4xl font-semibold sm:text-5xl">{hello}{me.name && me.name !== "Owner" ? `, ${me.name.split(" ")[0]}` : ""}.</h1>
-            <ul className="mt-4 space-y-1.5 text-[0.95rem] text-[#f7f1ea]/95">
-              <li>
-                {majors.length === 0
-                  ? "You haven't chosen today's major priorities yet. Pick up to three."
-                  : `${majors.length} major ${majors.length === 1 ? "priority" : "priorities"} and ${secondary.length} secondary ${secondary.length === 1 ? "task" : "tasks"} planned${minutes ? `, about ${Math.round(minutes / 6) / 10} hours of work` : ""}.`}
-              </li>
-              {missed.length > 0 && (
-                <li>
-                  ⚠ {missed.length} missed {missed.length === 1 ? "task needs" : "tasks need"} a short review before {missed.length === 1 ? "it moves" : "they move"}.{" "}
-                  <Link href="/review" className="font-semibold underline underline-offset-2">Review now</Link>
+    <div className="mx-auto max-w-2xl space-y-5">
+      <header>
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] muted">{prettyDate(day)}</p>
+        <h1 className="mt-1 font-serif text-4xl font-semibold">{hello}{firstName ? `, ${firstName}` : ""}.</h1>
+        <p className="mt-1 muted">
+          {total === 0 ? "Plan your day, keep your habits, and grow a little every day." : `${done.length} of ${total} things done today${done.length === total ? ". Well done!" : ". Keep going."}`}
+        </p>
+        {vision && next === -1 && (
+          <p className="mt-3 rounded-2xl bg-[var(--accent-soft)] px-4 py-3 text-sm"><span aria-hidden>📍</span> <i>{vision.length > 160 ? vision.slice(0, 160) + "…" : vision}</i></p>
+        )}
+      </header>
+      <Notice text={sp.notice} />
+
+      {next !== -1 && (
+        <section className="card-grad">
+          <div className="relative z-[1]">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-2xl font-semibold">Start here</h2>
+              <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">{stepsDone} of 3</span>
+            </div>
+            <p className="mt-1 text-sm text-[#f7f1ea]/85">Three small steps to set up your space. It takes about two minutes.</p>
+            <ol className="mt-4 space-y-2">
+              {steps.map((s, i) => (
+                <li key={s.label} className={`flex items-center gap-3 rounded-2xl px-3 py-2 ${i === next ? "bg-white/20" : ""}`}>
+                  <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold ${s.done ? "bg-[#f7f1ea] text-[#670626]" : "border border-white/60"}`}>{s.done ? "✓" : i + 1}</span>
+                  <span className={s.done ? "line-through opacity-70" : "font-semibold"}>{s.label}</span>
                 </li>
+              ))}
+            </ol>
+            <div className="mt-4 rounded-2xl bg-[var(--surface-solid)] p-4 text-[var(--foreground)]">
+              {next === 0 && (
+                <form action={saveLifeVision} className="space-y-2">
+                  <input type="hidden" name="back" value="/" />
+                  <label className="text-sm font-semibold" htmlFor="vision">Picture yourself a few years from now. Where do you want to be?</label>
+                  <textarea id="vision" name="vision" required rows={3} className="input" placeholder="e.g. I am healthy, debt-free and doing work I love." />
+                  <button className="btn btn-primary w-full">Save</button>
+                </form>
               )}
-              {done.length > 0 && <li>✓ {done.length} done today. Well done.</li>}
-            </ul>
-            <div className="mt-4 rounded-2xl bg-white/15 px-4 py-3 text-sm backdrop-blur">
-              <span className="font-semibold">Today&apos;s challenge</span> <span className="text-[#f7f1ea]/70">(original prompt)</span>: {challengeFor(day)}
+              {next === 1 && (
+                <form action={createTask} className="space-y-2">
+                  <input type="hidden" name="due_date" value={day} />
+                  <input type="hidden" name="priority" value="major" />
+                  <input type="hidden" name="back" value="/" />
+                  <label className="text-sm font-semibold" htmlFor="first-task">What is one thing you want to get done today?</label>
+                  <input id="first-task" name="title" required className="input" placeholder="e.g. Go for a 20-minute walk" />
+                  <button className="btn btn-primary w-full">Add</button>
+                </form>
+              )}
+              {next === 2 && (
+                <form action={createHabit} className="space-y-2">
+                  <label className="text-sm font-semibold" htmlFor="first-habit">What small thing do you want to do every day?</label>
+                  <input id="first-habit" name="name" required className="input" placeholder="e.g. Read 10 pages" />
+                  <button className="btn btn-primary w-full">Add habit</button>
+                </form>
+              )}
             </div>
           </div>
-          <ProgressRing done={done.length} total={done.length + tasks.length} />
-        </div>
+        </section>
+      )}
+
+      <section className="card">
+        <SectionTitle icon="★" color="var(--tone-1)" aside={<Link href="/planner" className="text-sm font-semibold text-[var(--accent)] hover:underline">Plan ahead</Link>}>Today</SectionTitle>
+        {missed.length > 0 && (
+          <Link href="/review" className="mt-3 flex items-center justify-between rounded-xl border border-[var(--line)] px-3 py-2 text-sm hover:border-[var(--accent)]">
+            <span>{missed.length} {missed.length === 1 ? "task" : "tasks"} from earlier {missed.length === 1 ? "is" : "are"} waiting for you to decide</span>
+            <span className="font-semibold text-[var(--accent)]">Sort →</span>
+          </Link>
+        )}
+        {total === 0 ? (
+          <p className="mt-3 text-sm muted">Nothing planned yet. Add one thing below.</p>
+        ) : (
+          <ul className="divide-y divide-[var(--line)]">
+            {tasks.map((t) => <TaskItem key={t.id} task={t} />)}
+            {done.map((t) => <TaskItem key={t.id} task={t} />)}
+          </ul>
+        )}
+        <form action={createTask} className="mt-3 flex gap-2">
+          <input type="hidden" name="due_date" value={day} />
+          <input type="hidden" name="priority" value={tasks.filter((t) => t.priority === "major").length < 3 ? "major" : "secondary"} />
+          <input type="hidden" name="back" value="/" />
+          <input name="title" required placeholder="Add something for today…" className="input" aria-label="New task for today" />
+          <button className="btn btn-primary">Add</button>
+        </form>
       </section>
-      <Notice text={sp.notice} />
-      <VisionCard vision={vision} goals={goalList} day={day} />
 
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-6">
-          <section className="card">
-            <SectionTitle icon="☀" color="var(--tone-4)">Morning commitment</SectionTitle>
-            <form action={saveDailyReview} className="mt-3 flex gap-2">
-              <input type="hidden" name="day" value={day} />
-              <input type="hidden" name="back" value="/" />
-              <input name="morning_intention" className="input" placeholder="What would make today a good day, realistically?" defaultValue={review?.morning_intention ?? ""} />
-              <button className="btn">Save</button>
-            </form>
-          </section>
+      {habitList.length > 0 && (
+        <section className="card">
+          <SectionTitle icon="✦" color="var(--tone-5)" aside={<Link href="/habits" className="text-sm font-semibold text-[var(--accent)] hover:underline">Edit</Link>}>Daily habits</SectionTitle>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {habitList.map((h) => {
+              const on = h.days.includes(day);
+              return (
+                <li key={h.id}>
+                  <form action={toggleHabit}>
+                    <input type="hidden" name="id" value={h.id} />
+                    <input type="hidden" name="day" value={day} />
+                    <button className={`rounded-full border px-4 py-2 text-sm font-medium transition ${on ? "border-transparent bg-[image:var(--grad)] text-[var(--on-grad)]" : "border-[var(--line)] hover:border-[var(--accent)]"}`}>
+                      {on ? "✓ " : ""}{h.name}
+                    </button>
+                  </form>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
-          <section className="card">
-            <SectionTitle icon="★" color="var(--tone-1)" aside={<span className="chip">{majors.length}/3 major</span>}>Today</SectionTitle>
-            {tasks.length === 0 && done.length === 0 ? (
-              <div className="mt-3"><Empty>Nothing planned for today yet. Add your first priority below.</Empty></div>
-            ) : (
-              <ul className="divide-y divide-[var(--line)]">
-                {tasks.map((t) => <TaskItem key={t.id} task={t} />)}
-                {done.map((t) => <TaskItem key={t.id} task={t} />)}
-              </ul>
-            )}
-            <details className="mt-3 rounded-lg border border-[var(--line)] p-3" open={tasks.length === 0}>
-              <summary className="cursor-pointer text-sm font-medium">Add a task for today</summary>
-              <form action={createTask} className="mt-3 grid gap-2 sm:grid-cols-2">
-                <input type="hidden" name="due_date" value={day} />
-                <input type="hidden" name="back" value="/" />
-                <input name="title" required placeholder="What needs doing?" className="input sm:col-span-2" />
-                <input name="next_action" placeholder="First concrete step" className="input sm:col-span-2" />
-                <select name="priority" className="input" defaultValue={majors.length < 3 ? "major" : "secondary"}>
-                  <option value="major">Major priority</option>
-                  <option value="secondary">Secondary</option>
-                </select>
-                <PillarSelect />
-                <input name="start_time" type="time" className="input" aria-label="Start time" />
-                <input name="duration_min" type="number" min={5} step={5} placeholder="Minutes" className="input" />
-                <div className="sm:col-span-2"><GoalSelect goals={goalList} /></div>
-                <button className="btn btn-primary sm:col-span-2">Add task</button>
-              </form>
-            </details>
-          </section>
+      <InspirationTabs
+        panels={[
+          { id: "verse", label: "Verse", title: `${verse.ref} (KJV)`, text: verse.text, note: verse.meaning, href: "/learn", cta: "Study it" },
+          { id: "quote", label: "Quote", title: `Quote of the day · ${quote.author}`, text: `“${quote.text}”` },
+          { id: "word", label: "Word", title: `Word of the day · ${word.pos}`, text: `${word.word}: ${word.meaning}`, note: `“${word.example}”`, href: "/learn", cta: "Today's lesson and quiz" },
+        ]}
+      />
 
-          <FocusTimer />
+      <MoreForToday day={day} intention={review?.morning_intention ?? ""} />
+    </div>
+  );
+}
+
+/** Everything else from the old Today page, folded away until someone wants it. */
+async function MoreForToday({ day, intention }: { day: string; intention: string }) {
+  const m = await metrics(day);
+  const maxPillar = Math.max(1, ...Object.values(m.pillarDone));
+  return (
+    <details className="card group">
+      <summary className="cursor-pointer list-none font-semibold">
+        <span className="flex items-center justify-between gap-3">More for today <span className="text-right text-sm font-normal muted group-open:hidden">focus timer, notes, progress ▾</span></span>
+      </summary>
+      <div className="mt-4 space-y-5">
+        <p className="rounded-2xl bg-[var(--accent-soft)] px-4 py-3 text-sm"><b>Today&apos;s challenge:</b> {challengeFor(day)}</p>
+        <form action={saveDailyReview} className="flex gap-2">
+          <input type="hidden" name="day" value={day} />
+          <input type="hidden" name="back" value="/" />
+          <input name="morning_intention" className="input" placeholder="What would make today a good day?" defaultValue={intention} aria-label="Morning commitment" />
+          <button className="btn">Save</button>
+        </form>
+        <form action={captureThought} className="flex gap-2">
+          <input type="hidden" name="back" value="/" />
+          <input name="content" required className="input" placeholder="Jot down a thought…" aria-label="Quick note" />
+          <button className="btn">Save</button>
+        </form>
+        <FocusTimer />
+        <div className="grid grid-cols-2 gap-3">
+          <Stat color="var(--tone-1)" label="Follow-through" value={m.followThrough === null ? "–" : `${m.followThrough}%`} hint="Last 7 days" />
+          <Stat color="var(--tone-5)" label="Habits" value={m.habitConsistency === null ? "–" : `${m.habitConsistency}%`} hint="Last 7 days" />
         </div>
-
-        <div className="space-y-6">
-          <WordForToday day={day} />
-          <LearnToday day={day} />
-
-          <section className="card">
-            <SectionTitle icon="✎" color="var(--tone-3)">Quick capture</SectionTitle>
-            <form action={captureThought} className="mt-3 space-y-2">
-              <input type="hidden" name="back" value="/" />
-              <textarea name="content" required rows={3} className="input" placeholder="Anything on your mind. Sort it later." />
-              <button className="btn w-full">Capture</button>
-            </form>
-          </section>
-
-          <section className="card">
-            <SectionTitle icon="✦" color="var(--tone-5)" aside={<Link href="/habits" className="text-sm font-semibold text-[var(--accent)] hover:underline">Manage</Link>}>Habits today</SectionTitle>
-            {habitList.length === 0 ? (
-              <div className="mt-3"><Empty href="/habits" cta="Add a habit.">No habits yet.</Empty></div>
-            ) : (
-              <ul className="mt-2 space-y-1">
-                {habitList.map((h) => {
-                  const on = h.days.includes(day);
-                  return (
-                    <li key={h.id}>
-                      <form action={toggleHabit} className="flex items-center gap-3">
-                        <input type="hidden" name="id" value={h.id} />
-                        <input type="hidden" name="day" value={day} />
-                        <button className={`flex h-5 w-5 items-center justify-center rounded border ${on ? "border-transparent bg-[image:var(--grad)] text-[#f7f1ea]" : "border-[var(--muted)]"}`} aria-label={`Toggle ${h.name}`}>
-                          {on && <span className="text-xs">✓</span>}
-                        </button>
-                        <span className={on ? "muted line-through" : ""}>{h.name}</span>
-                      </form>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
-
-          <section className="grid grid-cols-2 gap-3">
-            <Stat color="var(--tone-1)" label="Follow-through" value={m.followThrough === null ? "–" : `${m.followThrough}%`} hint="Done or consciously cancelled, last 7 days" />
-            <Stat color="var(--tone-3)" label="Recovery" value={m.recovery === null ? "–" : `${m.recovery}%`} hint="Missed tasks reviewed, last 7 days" />
-            <Stat color="var(--tone-5)" label="Habits" value={m.habitConsistency === null ? "–" : `${m.habitConsistency}%`} hint="Consistency, last 7 days" />
-            <Stat color="var(--tone-4)" label="Done" value={String(m.done7)} hint="Tasks completed, last 7 days" />
-          </section>
-
-          <section className="card">
-            <SectionTitle icon="◈" color="var(--tone-2)">Pillar balance</SectionTitle>
-            <p className="text-xs muted">Completed tasks per pillar, last 30 days</p>
-            <ul className="mt-3 space-y-2">
-              {PILLARS.map((p) => {
-                const n = m.pillarDone[p.id] ?? 0;
-                return (
-                  <li key={p.id} className="text-sm">
-                    <div className="flex justify-between font-medium"><span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full" style={{ background: p.color }} />{p.name}</span><span className="muted">{n}</span></div>
-                    <div className="mt-1 h-2.5 rounded-full bg-[var(--line)]">
-                      <div className="h-2.5 rounded-full transition-all" style={{ width: `${Math.max(n ? 6 : 0, (n / maxPillar) * 100)}%`, background: `linear-gradient(90deg, ${p.color}aa, ${p.color})` }} />
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+        <div>
+          <p className="text-sm font-semibold">Balance across your life areas <span className="muted font-normal">(last 30 days)</span></p>
+          <ul className="mt-2 space-y-1.5">
+            {PILLARS.map((p) => {
+              const n = m.pillarDone[p.id] ?? 0;
+              return (
+                <li key={p.id} className="text-xs">
+                  <div className="flex justify-between"><span>{p.name}</span><span className="muted">{n}</span></div>
+                  <div className="mt-0.5 h-2 rounded-full bg-[var(--line)]"><div className="h-2 rounded-full" style={{ width: `${Math.max(n ? 6 : 0, (n / maxPillar) * 100)}%`, background: p.color }} /></div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
-    </div>
+    </details>
   );
 }
