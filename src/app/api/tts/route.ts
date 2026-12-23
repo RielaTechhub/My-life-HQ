@@ -51,7 +51,8 @@ export async function POST(req: Request) {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: `Read this warmly and clearly, like a caring mentor:\n\n${clean}` }] }],
+        // Send only the words to be spoken: any style note in here gets read out loud.
+        contents: [{ role: "user", parts: [{ text: clean }] }],
         generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig } },
       }),
     });
