@@ -267,3 +267,13 @@ main > * { animation: float-in 0.35s ease-out both; }
     radial-gradient(70% 50% at 50% 100%, rgb(31 91 156 / .45), transparent 70%);
   background-size: 320px 260px, 320px 260px, 320px 260px, 320px 260px, 100% 100%, 100% 100%, 100% 100%;
 }
+
+/* Star rating on the feedback form */
+.stars label { color: var(--line); }
+.stars label:hover, .stars label:has(~ label:hover),
+.stars:has(input[value="1"]:checked) label:nth-of-type(-n+1),
+.stars:has(input[value="2"]:checked) label:nth-of-type(-n+2),
+.stars:has(input[value="3"]:checked) label:nth-of-type(-n+3),
+.stars:has(input[value="4"]:checked) label:nth-of-type(-n+4),
+.stars:has(input[value="5"]:checked) label:nth-of-type(-n+5) { color: #d9c08f; }
+.stars:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 8px; }

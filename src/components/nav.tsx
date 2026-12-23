@@ -17,6 +17,7 @@ const MORE = [
   { href: "/review", label: "Review", icon: "↺", tour: "more-review" },
   { href: "/thoughts", label: "Thoughts", icon: "✎", tour: "more-thoughts" },
   { href: "/settings", label: "Settings", icon: "⚙", tour: "more-settings" },
+  { href: "/feedback", label: "Give feedback", icon: "★", tour: "more-feedback" },
 ];
 
 export function Nav({ missed, signOut }: { missed: number; signOut: React.ReactNode }) {
