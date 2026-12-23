@@ -4,6 +4,8 @@
  * Scripture is quoted from the King James Version (public domain). Meanings and questions are original to this app.
  */
 
+import { personalIndex } from "./daily";
+
 export type Quote = { text: string; author: string; attributed?: boolean };
 export type Verse = { ref: string; text: string; meaning: string; question: string; read: string };
 
@@ -33,6 +35,31 @@ export const QUOTES: Quote[] = [
   { text: "Pray as though everything depended on God. Work as though everything depended on you.", author: "Augustine of Hippo", attributed: true },
   { text: "Very little is needed to make a happy life; it is all within yourself, in your way of thinking.", author: "Marcus Aurelius" },
   { text: "No act of kindness, no matter how small, is ever wasted.", author: "Aesop" },
+  { text: "He who has a why to live can bear almost any how.", author: "Friedrich Nietzsche" },
+  { text: "The secret of getting ahead is getting started.", author: "Mark Twain", attributed: true },
+  { text: "Patience is bitter, but its fruit is sweet.", author: "Jean-Jacques Rousseau", attributed: true },
+  { text: "We are what we repeatedly do.", author: "Will Durant, summarising Aristotle" },
+  { text: "Energy and persistence conquer all things.", author: "Benjamin Franklin" },
+  { text: "An investment in knowledge pays the best interest.", author: "Benjamin Franklin", attributed: true },
+  { text: "Nothing will ever be attempted if all possible objections must first be overcome.", author: "Samuel Johnson" },
+  { text: "Kind words do not cost much. Yet they accomplish much.", author: "Blaise Pascal" },
+  { text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius", attributed: true },
+  { text: "Our greatest glory is not in never falling, but in rising every time we fall.", author: "Confucius", attributed: true },
+  { text: "The man who moves a mountain begins by carrying away small stones.", author: "Confucius", attributed: true },
+  { text: "You have power over your mind, not outside events. Realise this, and you will find strength.", author: "Marcus Aurelius" },
+  { text: "The happiness of your life depends upon the quality of your thoughts.", author: "Marcus Aurelius" },
+  { text: "Luck is what happens when preparation meets opportunity.", author: "Seneca" },
+  { text: "He who is not contented with what he has, would not be contented with what he would like to have.", author: "Socrates", attributed: true },
+  { text: "Courage is resistance to fear, mastery of fear, not absence of fear.", author: "Mark Twain" },
+  { text: "Faith is taking the first step even when you don't see the whole staircase.", author: "Martin Luther King Jr.", attributed: true },
+  { text: "Let us not be weary in well doing: for in due season we shall reap, if we faint not.", author: "Galatians 6:9 (KJV)" },
+  { text: "The best way out is always through.", author: "Robert Frost" },
+  { text: "To be wronged is nothing, unless you continue to remember it.", author: "Confucius", attributed: true },
+  { text: "Every man is a volume, if you know how to read him.", author: "William Ellery Channing" },
+  { text: "Small opportunities are often the beginning of great enterprises.", author: "Demosthenes" },
+  { text: "Life is really simple, but we insist on making it complicated.", author: "Confucius", attributed: true },
+  { text: "The more you know, the more you realise you know nothing.", author: "Socrates", attributed: true },
+  { text: "What we achieve inwardly will change outer reality.", author: "Plutarch", attributed: true },
 ];
 
 export const VERSES: Verse[] = [
@@ -229,10 +256,12 @@ function dayIndex(day: string) {
   return Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 0)) / 86400000) + y;
 }
 
-export function quoteFor(day: string) {
-  return QUOTES[dayIndex(day) % QUOTES.length];
+/** This person's quote of the day. Different people get different quotes on the same day. */
+export function quoteFor(day: string, user: number) {
+  return QUOTES[personalIndex(QUOTES.length, day, user, 3)];
 }
 
+/** The day's Bible verse. The same for everyone, so members can share it. */
 export function verseFor(day: string) {
   return VERSES[dayIndex(day) % VERSES.length];
 }

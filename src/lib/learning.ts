@@ -3,6 +3,8 @@
  * Written for this app. Political and social topics explain how things work and stay neutral.
  */
 
+import { personalIndex } from "./daily";
+
 export type Category =
   | "Thinking & wisdom"
   | "Psychology"
@@ -64,6 +66,66 @@ export const WORDS: Word[] = [
   { word: "fastidious", pos: "adjective", say: "fa-STID-ee-us", meaning: "Very attentive to accuracy and detail; hard to please.", example: "A fastidious editor catches every misplaced comma.", origin: "Latin fastidium, 'loathing'.", synonyms: ["meticulous", "particular", "exacting"] },
   { word: "articulate", pos: "adjective / verb", say: "ar-TIK-yuh-lit (adj.), ar-TIK-yuh-layt (verb)", meaning: "Able to express ideas clearly (adjective); to express an idea clearly (verb).", example: "Writing helps you articulate what you really think.", origin: "Latin articulus, 'small joint'.", synonyms: ["eloquent", "clear", "express"] },
   { word: "empathy", pos: "noun", say: "EM-puh-thee", meaning: "The ability to understand and share the feelings of another person.", example: "Empathy makes feedback easier to hear.", origin: "Greek empatheia, 'passion, feeling in'.", synonyms: ["understanding", "compassion", "fellow feeling"] },
+  { word: "assiduous", pos: "adjective", say: "uh-SID-yoo-us", meaning: "Showing great care, attention and steady effort.", example: "Her assiduous practice turned a weak skill into a strength.", origin: "Latin assiduus, 'constantly present'.", synonyms: ["diligent", "industrious", "persistent"] },
+  { word: "benevolence", pos: "noun", say: "buh-NEV-uh-lunss", meaning: "The quality of being well-meaning and kind.", example: "The old teacher was remembered for her benevolence.", origin: "Latin bene 'well' + volens 'wishing'.", synonyms: ["kindness", "goodwill", "generosity"] },
+  { word: "circumspect", pos: "adjective", say: "SUR-kum-spekt", meaning: "Careful to consider all possible risks before acting.", example: "Be circumspect before signing any contract.", origin: "Latin circumspicere, 'to look around'.", synonyms: ["cautious", "wary", "prudent"] },
+  { word: "conscientious", pos: "adjective", say: "kon-shee-EN-shus", meaning: "Wishing to do what is right, and doing work carefully and thoroughly.", example: "A conscientious student checks every answer twice.", origin: "Latin conscientia, 'knowledge within oneself'.", synonyms: ["careful", "thorough", "dutiful"] },
+  { word: "deference", pos: "noun", say: "DEF-er-unss", meaning: "Polite respect for someone's opinion or wishes.", example: "Out of deference to her grandmother, she spoke softly.", origin: "French déférence, from Latin deferre 'to carry down'.", synonyms: ["respect", "regard", "courtesy"] },
+  { word: "eclectic", pos: "adjective", say: "ih-KLEK-tik", meaning: "Drawing ideas or taste from a wide range of sources.", example: "He has an eclectic reading list, from history to poetry.", origin: "Greek eklektikos, 'selective'.", synonyms: ["varied", "diverse", "wide-ranging"] },
+  { word: "edify", pos: "verb", say: "ED-ih-fy", meaning: "To instruct or improve someone morally or intellectually.", example: "Choose books that edify you, not just entertain you.", origin: "Latin aedificare, 'to build'.", synonyms: ["enlighten", "uplift", "instruct"] },
+  { word: "efficacious", pos: "adjective", say: "ef-ih-KAY-shus", meaning: "Successful in producing the intended result; effective.", example: "Short daily practice is more efficacious than one long cram.", origin: "Latin efficax, 'powerful'.", synonyms: ["effective", "productive", "potent"] },
+  { word: "empirical", pos: "adjective", say: "em-PIR-ih-kul", meaning: "Based on observation or experience rather than theory alone.", example: "The claim needs empirical evidence before we believe it.", origin: "Greek empeirikos, 'experienced'.", synonyms: ["observed", "factual", "experimental"] },
+  { word: "enigmatic", pos: "adjective", say: "en-ig-MAT-ik", meaning: "Difficult to understand; mysterious.", example: "He gave an enigmatic smile and said nothing.", origin: "Greek ainigma, 'riddle'.", synonyms: ["mysterious", "puzzling", "cryptic"] },
+  { word: "fortitude", pos: "noun", say: "FOR-tih-tyood", meaning: "Courage in pain or difficulty.", example: "She faced the long recovery with quiet fortitude.", origin: "Latin fortis, 'strong'.", synonyms: ["courage", "endurance", "grit"] },
+  { word: "frugal", pos: "adjective", say: "FROO-gul", meaning: "Careful and economical with money or resources.", example: "A frugal month helped him build his emergency fund.", origin: "Latin frugalis, 'thrifty'.", synonyms: ["thrifty", "economical", "sparing"] },
+  { word: "gratitude", pos: "noun", say: "GRAT-ih-tyood", meaning: "The feeling of being thankful and wanting to show it.", example: "She ended each day by writing three things she felt gratitude for.", origin: "Latin gratus, 'pleasing, thankful'.", synonyms: ["thankfulness", "appreciation", "recognition"] },
+  { word: "hubris", pos: "noun", say: "HYOO-bris", meaning: "Excessive pride or self-confidence.", example: "His hubris made him ignore good advice.", origin: "Greek hybris, 'arrogance'.", synonyms: ["arrogance", "conceit", "overconfidence"] },
+  { word: "impeccable", pos: "adjective", say: "im-PEK-uh-bul", meaning: "Without fault or error; perfect.", example: "Her timekeeping is impeccable.", origin: "Latin in- 'not' + peccare 'to sin'.", synonyms: ["flawless", "faultless", "perfect"] },
+  { word: "incisive", pos: "adjective", say: "in-SY-siv", meaning: "Clear, sharp and direct in thinking or expression.", example: "His incisive question got to the heart of the problem.", origin: "Latin incidere, 'to cut into'.", synonyms: ["sharp", "penetrating", "astute"] },
+  { word: "indefatigable", pos: "adjective", say: "in-dih-FAT-ih-guh-bul", meaning: "Persisting tirelessly.", example: "The indefatigable volunteers worked through the night.", origin: "Latin in- 'not' + defatigare 'to wear out'.", synonyms: ["tireless", "untiring", "relentless"] },
+  { word: "judicious", pos: "adjective", say: "joo-DISH-us", meaning: "Having or showing good judgement.", example: "A judicious use of time leaves room for rest.", origin: "Latin judicium, 'judgement'.", synonyms: ["wise", "sensible", "shrewd"] },
+  { word: "kindred", pos: "adjective", say: "KIN-drid", meaning: "Similar in kind; related.", example: "They met in class and found they were kindred spirits.", origin: "Old English cynn, 'family'.", synonyms: ["related", "like-minded", "similar"] },
+  { word: "lament", pos: "verb", say: "luh-MENT", meaning: "To express sorrow or regret about something.", example: "Instead of lamenting the mistake, he learned from it.", origin: "Latin lamentum, 'wailing'.", synonyms: ["mourn", "grieve", "regret"] },
+  { word: "longevity", pos: "noun", say: "lon-JEV-ih-tee", meaning: "Long life, or the fact of lasting a long time.", example: "Sleep, movement and friendship are linked to longevity.", origin: "Latin longus 'long' + aevum 'age'.", synonyms: ["durability", "long life", "endurance"] },
+  { word: "magnanimity", pos: "noun", say: "mag-nuh-NIM-ih-tee", meaning: "Generosity and forgiveness, especially towards a rival.", example: "She showed magnanimity in congratulating the winner.", origin: "Latin magnus 'great' + animus 'soul'.", synonyms: ["generosity", "graciousness", "nobility"] },
+  { word: "mundane", pos: "adjective", say: "mun-DAYN", meaning: "Ordinary and lacking excitement; everyday.", example: "Even mundane tasks feel lighter with good music.", origin: "Latin mundus, 'world'.", synonyms: ["ordinary", "routine", "everyday"] },
+  { word: "nascent", pos: "adjective", say: "NAY-sunt", meaning: "Just beginning to exist and showing promise.", example: "Her nascent business already had loyal customers.", origin: "Latin nasci, 'to be born'.", synonyms: ["emerging", "budding", "developing"] },
+  { word: "objective", pos: "adjective", say: "ub-JEK-tiv", meaning: "Not influenced by personal feelings; based on facts.", example: "Try to give an objective review, not just your mood.", origin: "Latin objectum, 'thing presented to the mind'.", synonyms: ["impartial", "unbiased", "neutral"] },
+  { word: "onerous", pos: "adjective", say: "OH-ner-us", meaning: "Involving a heavy amount of effort or difficulty.", example: "Breaking the onerous task into steps made it doable.", origin: "Latin onus, 'burden'.", synonyms: ["burdensome", "taxing", "demanding"] },
+  { word: "optimism", pos: "noun", say: "OP-tih-miz-um", meaning: "Hopefulness and confidence about the future.", example: "Her optimism helped the team keep going.", origin: "Latin optimum, 'best thing'.", synonyms: ["hopefulness", "positivity", "confidence"] },
+  { word: "patience", pos: "noun", say: "PAY-shunss", meaning: "The ability to accept delay or difficulty without getting upset.", example: "Learning a language takes patience.", origin: "Latin patientia, from pati 'to suffer'.", synonyms: ["tolerance", "endurance", "calm"] },
+  { word: "pensive", pos: "adjective", say: "PEN-siv", meaning: "Engaged in deep or serious thought.", example: "He looked pensive as he read the letter.", origin: "French penser, 'to think'.", synonyms: ["thoughtful", "reflective", "contemplative"] },
+  { word: "philanthropy", pos: "noun", say: "fih-LAN-thruh-pee", meaning: "The desire to help others, especially by giving money or time.", example: "Her philanthropy funded books for the village school.", origin: "Greek philos 'loving' + anthropos 'human'.", synonyms: ["charity", "generosity", "benevolence"] },
+  { word: "plausible", pos: "adjective", say: "PLAW-zih-bul", meaning: "Seeming reasonable or probable.", example: "That is a plausible explanation, but let's check it.", origin: "Latin plausibilis, 'deserving applause'.", synonyms: ["believable", "credible", "reasonable"] },
+  { word: "poignant", pos: "adjective", say: "POY-nyunt", meaning: "Evoking a keen sense of sadness or regret.", example: "The old photos brought back poignant memories.", origin: "French poindre, 'to prick'.", synonyms: ["moving", "touching", "affecting"] },
+  { word: "proactive", pos: "adjective", say: "proh-AK-tiv", meaning: "Acting in advance to deal with an expected difficulty.", example: "Be proactive: plan tomorrow before you sleep.", origin: "pro- 'before' + active.", synonyms: ["forward-thinking", "enterprising", "prepared"] },
+  { word: "profound", pos: "adjective", say: "pruh-FOUND", meaning: "Very great or intense; showing deep insight.", example: "The book had a profound effect on how she saw money.", origin: "Latin profundus, 'deep'.", synonyms: ["deep", "intense", "insightful"] },
+  { word: "quintessential", pos: "adjective", say: "kwin-tuh-SEN-shul", meaning: "Representing the most perfect or typical example.", example: "He is the quintessential good neighbour.", origin: "Medieval Latin quinta essentia, 'fifth essence'.", synonyms: ["typical", "classic", "ideal"] },
+  { word: "reciprocate", pos: "verb", say: "rih-SIP-ruh-kayt", meaning: "To respond to an action or feeling with a similar one.", example: "Kindness is often reciprocated.", origin: "Latin reciprocus, 'moving back and forth'.", synonyms: ["return", "repay", "match"] },
+  { word: "reticent", pos: "adjective", say: "RET-ih-sunt", meaning: "Not revealing one's thoughts or feelings readily.", example: "He was reticent at first but opened up later.", origin: "Latin reticere, 'to keep silent'.", synonyms: ["reserved", "quiet", "restrained"] },
+  { word: "reverence", pos: "noun", say: "REV-er-unss", meaning: "Deep respect for someone or something.", example: "They spoke of their grandparents with reverence.", origin: "Latin revereri, 'to stand in awe of'.", synonyms: ["respect", "awe", "honour"] },
+  { word: "scrutinize", pos: "verb", say: "SKROO-tih-nyz", meaning: "To examine closely and thoroughly.", example: "Scrutinize your spending once a month.", origin: "Latin scrutinium, 'a search'.", synonyms: ["examine", "inspect", "study"] },
+  { word: "solace", pos: "noun", say: "SOL-iss", meaning: "Comfort in a time of sadness or distress.", example: "She found solace in prayer and long walks.", origin: "Latin solari, 'to console'.", synonyms: ["comfort", "consolation", "relief"] },
+  { word: "steadfast", pos: "adjective", say: "STED-fast", meaning: "Firm and unwavering in purpose or loyalty.", example: "He remained steadfast in his commitment to his family.", origin: "Old English stedefæst, 'standing firm'.", synonyms: ["loyal", "resolute", "faithful"] },
+  { word: "succinct", pos: "adjective", say: "suk-SINKT", meaning: "Briefly and clearly expressed.", example: "Give a succinct summary in two sentences.", origin: "Latin succinctus, 'tucked up'.", synonyms: ["concise", "brief", "to the point"] },
+  { word: "tangible", pos: "adjective", say: "TAN-jih-bul", meaning: "Clear and definite; able to be touched or seen.", example: "Set goals with tangible results you can measure.", origin: "Latin tangere, 'to touch'.", synonyms: ["concrete", "real", "measurable"] },
+  { word: "temperance", pos: "noun", say: "TEM-per-unss", meaning: "Moderation and self-control, especially in eating and drinking.", example: "Temperance helps him keep his energy steady.", origin: "Latin temperare, 'to restrain'.", synonyms: ["moderation", "self-control", "restraint"] },
+  { word: "tranquil", pos: "adjective", say: "TRANG-kwil", meaning: "Free from disturbance; calm.", example: "She starts the day in a tranquil corner with her Bible.", origin: "Latin tranquillus, 'calm'.", synonyms: ["calm", "peaceful", "serene"] },
+  { word: "trepidation", pos: "noun", say: "trep-ih-DAY-shun", meaning: "A feeling of fear or worry about something that may happen.", example: "He opened the results with trepidation.", origin: "Latin trepidare, 'to tremble'.", synonyms: ["anxiety", "apprehension", "nervousness"] },
+  { word: "unassuming", pos: "adjective", say: "un-uh-SYOO-ming", meaning: "Not pretentious or arrogant; modest.", example: "The unassuming man turned out to be the founder.", origin: "un- + assume, 'take on airs'.", synonyms: ["modest", "humble", "unpretentious"] },
+  { word: "unequivocal", pos: "adjective", say: "un-ih-KWIV-uh-kul", meaning: "Leaving no doubt; clear and unambiguous.", example: "Her answer was an unequivocal yes.", origin: "un- + Latin aequivocus, 'of double meaning'.", synonyms: ["clear", "definite", "explicit"] },
+  { word: "venerable", pos: "adjective", say: "VEN-er-uh-bul", meaning: "Given great respect because of age, wisdom or character.", example: "The venerable pastor had served the town for forty years.", origin: "Latin venerari, 'to revere'.", synonyms: ["respected", "honoured", "esteemed"] },
+  { word: "vigilant", pos: "adjective", say: "VIJ-ih-lunt", meaning: "Keeping careful watch for possible danger or difficulty.", example: "Stay vigilant about scam messages asking for money.", origin: "Latin vigilare, 'to keep awake'.", synonyms: ["watchful", "alert", "attentive"] },
+  { word: "virtuous", pos: "adjective", say: "VUR-choo-us", meaning: "Having high moral standards.", example: "Proverbs 31 describes a virtuous woman.", origin: "Latin virtus, 'excellence'.", synonyms: ["good", "upright", "righteous"] },
+  { word: "wistful", pos: "adjective", say: "WIST-ful", meaning: "Having a gentle, sad longing, often for the past.", example: "She gave a wistful look at her old school.", origin: "Possibly from obsolete wistly, 'intently'.", synonyms: ["nostalgic", "longing", "yearning"] },
+  { word: "zenith", pos: "noun", say: "ZEN-ith", meaning: "The highest point reached by something.", example: "At the zenith of his career, he still made time for family.", origin: "Arabic samt ar-ra's, 'path over the head'.", synonyms: ["peak", "summit", "pinnacle"] },
+  { word: "adept", pos: "adjective", say: "uh-DEPT", meaning: "Very skilled or proficient at something.", example: "With practice she became adept at public speaking.", origin: "Latin adeptus, 'having attained'.", synonyms: ["skilled", "expert", "proficient"] },
+  { word: "amicable", pos: "adjective", say: "AM-ih-kuh-bul", meaning: "Friendly and without serious disagreement.", example: "They reached an amicable agreement.", origin: "Latin amicus, 'friend'.", synonyms: ["friendly", "cordial", "harmonious"] },
+  { word: "astute", pos: "adjective", say: "uh-STYOOT", meaning: "Able to judge situations accurately and turn them to advantage.", example: "An astute shopper compares prices before buying.", origin: "Latin astutus, 'crafty'.", synonyms: ["shrewd", "sharp", "perceptive"] },
+  { word: "candid", pos: "adjective", say: "KAN-did", meaning: "Truthful and straightforward; frank.", example: "Thank you for your candid feedback.", origin: "Latin candidus, 'white, pure'.", synonyms: ["frank", "honest", "open"] },
+  { word: "cultivate", pos: "verb", say: "KUL-tih-vayt", meaning: "To develop a quality or skill through effort.", example: "Cultivate a habit of reading ten pages a day.", origin: "Latin cultivare, 'to till'.", synonyms: ["develop", "nurture", "foster"] },
+  { word: "dexterity", pos: "noun", say: "dek-STER-ih-tee", meaning: "Skill in performing tasks, especially with the hands.", example: "Playing the piano improves finger dexterity.", origin: "Latin dexter, 'on the right, skilful'.", synonyms: ["skill", "agility", "deftness"] },
+  { word: "elucidate", pos: "verb", say: "ih-LOO-sih-dayt", meaning: "To make something clear; to explain.", example: "Could you elucidate what you mean by that?", origin: "Latin lucidus, 'clear'.", synonyms: ["explain", "clarify", "illuminate"] },
 ];
 
 export const LESSONS: Lesson[] = [
@@ -453,33 +515,75 @@ export const FACTS: Fact[] = [
   { category: "Faith & religion", text: "The Protestant Bible has 66 books: 39 in the Old Testament and 27 in the New Testament.", q: "How many books are in the Protestant Bible?", options: ["27", "39", "66", "73"], a: 2 },
   { category: "Faith & religion", text: "Judaism, Christianity and Islam are called the Abrahamic religions because they trace their roots to Abraham.", q: "Which of these is an Abrahamic religion?", options: ["Buddhism", "Hinduism", "Christianity", "Shinto"], a: 2 },
   { category: "Faith & religion", text: "Christianity is the world's largest religion by number of followers, followed by Islam.", q: "Which is the world's largest religion by followers?", options: ["Islam", "Hinduism", "Christianity", "Buddhism"], a: 2 },
+  { category: "Science", text: "The human body has 206 bones in adulthood. Babies are born with around 270, and some fuse as they grow.", q: "How many bones does an adult human have?", options: ["106", "206", "306", "406"], a: 1 },
+  { category: "Science", text: "Plants make their food through photosynthesis, using sunlight, water and carbon dioxide, and releasing oxygen.", q: "Which gas do plants release during photosynthesis?", options: ["Nitrogen", "Carbon dioxide", "Oxygen", "Helium"], a: 2 },
+  { category: "Science", text: "Jupiter is the largest planet in our solar system. More than 1,300 Earths could fit inside it.", q: "Which is the largest planet in our solar system?", options: ["Saturn", "Jupiter", "Neptune", "Earth"], a: 1 },
+  { category: "Science", text: "Sound cannot travel through the vacuum of space, because it needs a medium such as air or water.", q: "Why can't sound travel in space?", options: ["It's too cold", "There is no medium to carry it", "Light blocks it", "Gravity is too weak"], a: 1 },
+  { category: "Science", text: "The heart of an average adult beats about 100,000 times a day.", q: "About how many times does an adult heart beat in a day?", options: ["1,000", "10,000", "100,000", "1,000,000"], a: 2 },
+  { category: "Health", text: "Adults are generally advised to aim for at least 150 minutes of moderate activity a week, such as brisk walking.", q: "How much moderate activity a week is commonly recommended for adults?", options: ["30 minutes", "150 minutes", "500 minutes", "15 minutes"], a: 1 },
+  { category: "Health", text: "Most adults need 7 to 9 hours of sleep a night to function well.", q: "How much sleep do most adults need?", options: ["4–5 hours", "5–6 hours", "7–9 hours", "10–12 hours"], a: 2 },
+  { category: "Health", text: "Washing hands with soap for at least 20 seconds is one of the simplest ways to prevent the spread of germs.", q: "For how long should you wash your hands with soap?", options: ["3 seconds", "At least 20 seconds", "2 minutes", "5 minutes"], a: 1 },
+  { category: "Health", text: "Water makes up roughly 60% of an adult's body weight.", q: "About what share of an adult's body weight is water?", options: ["10%", "30%", "60%", "90%"], a: 2 },
+  { category: "Economics & money", text: "An emergency fund is money set aside for unexpected costs. Many planners suggest 3 to 6 months of essential expenses.", q: "How much do many planners suggest for an emergency fund?", options: ["1 week of expenses", "3–6 months of essential expenses", "5 years of income", "Nothing, use credit"], a: 1 },
+  { category: "Economics & money", text: "A budget is simply a plan for your money: income in, spending and saving out. The 50/30/20 rule is one simple version.", q: "In the 50/30/20 budgeting rule, what does the 20 usually stand for?", options: ["Rent", "Fun", "Saving and paying off debt", "Food"], a: 2 },
+  { category: "Economics & money", text: "GDP (gross domestic product) measures the total value of goods and services a country produces in a period.", q: "What does GDP measure?", options: ["A country's population", "The total value of goods and services produced", "Government debt only", "Exports only"], a: 1 },
+  { category: "Economics & money", text: "Diversification means spreading money across different investments so one loss doesn't sink everything.", q: "What is diversification in investing?", options: ["Putting all money in one stock", "Spreading money across different investments", "Keeping all cash at home", "Borrowing to invest"], a: 1 },
+  { category: "History", text: "The printing press with movable type was developed by Johannes Gutenberg in Germany around 1440, making books far cheaper.", q: "Who developed the movable-type printing press around 1440?", options: ["Leonardo da Vinci", "Johannes Gutenberg", "Isaac Newton", "Galileo"], a: 1 },
+  { category: "History", text: "The Berlin Wall fell in 1989, and Germany was reunified in 1990.", q: "In which year did the Berlin Wall fall?", options: ["1961", "1979", "1989", "1999"], a: 2 },
+  { category: "History", text: "Nelson Mandela became South Africa's first democratically elected president in 1994, after 27 years in prison.", q: "In which year did Nelson Mandela become president of South Africa?", options: ["1964", "1984", "1994", "2004"], a: 2 },
+  { category: "History", text: "The first humans to walk on the Moon were Neil Armstrong and Buzz Aldrin, in July 1969.", q: "Who was the first person to walk on the Moon?", options: ["Yuri Gagarin", "Neil Armstrong", "Buzz Aldrin", "John Glenn"], a: 1 },
+  { category: "Geography", text: "The Nile is usually counted as the world's longest river, flowing about 6,650 km through northeast Africa.", q: "Which river is usually counted as the world's longest?", options: ["Amazon", "Nile", "Yangtze", "Mississippi"], a: 1 },
+  { category: "Geography", text: "Africa has 54 recognised countries, more than any other continent.", q: "How many recognised countries are in Africa?", options: ["24", "44", "54", "64"], a: 2 },
+  { category: "Geography", text: "The Pacific is the largest and deepest ocean on Earth.", q: "Which is the largest ocean?", options: ["Atlantic", "Indian", "Arctic", "Pacific"], a: 3 },
+  { category: "Geography", text: "Mount Everest, on the border of Nepal and China, is the highest mountain above sea level at about 8,849 m.", q: "Which is the highest mountain above sea level?", options: ["K2", "Kilimanjaro", "Mount Everest", "Mont Blanc"], a: 2 },
+  { category: "Technology", text: "A password manager stores strong, unique passwords for each site so you only need to remember one.", q: "What does a password manager help you do?", options: ["Share passwords publicly", "Use strong, unique passwords for each site", "Avoid using passwords", "Speed up the internet"], a: 1 },
+  { category: "Technology", text: "Two-factor authentication adds a second check, like a code on your phone, so a stolen password alone isn't enough.", q: "What does two-factor authentication add?", options: ["A second check besides your password", "A faster login", "A second email address", "Free storage"], a: 0 },
+  { category: "Technology", text: "Phishing is a scam where messages pretend to be from a trusted source to trick you into sharing details or money.", q: "What is phishing?", options: ["A fishing app", "A scam message pretending to be trustworthy", "A type of virus scanner", "A backup method"], a: 1 },
+  { category: "Language", text: "English borrows heavily from Latin and French; around half of English words have Latin or French roots.", q: "Which two languages gave English a large share of its words?", options: ["Japanese and Hindi", "Latin and French", "Russian and Greek", "Swahili and Arabic"], a: 1 },
+  { category: "Language", text: "Mandarin Chinese has the most native speakers in the world; English has the most total speakers including second-language learners.", q: "Which language has the most native speakers?", options: ["English", "Spanish", "Mandarin Chinese", "Hindi"], a: 2 },
+  { category: "Language", text: "A synonym is a word with a similar meaning; an antonym has the opposite meaning.", q: "What is an antonym?", options: ["A word with the same meaning", "A word with the opposite meaning", "A word that sounds the same", "A borrowed word"], a: 1 },
+  { category: "Faith & religion", text: "The Bible has 66 books in most Protestant editions: 39 in the Old Testament and 27 in the New Testament.", q: "How many books are in the New Testament?", options: ["12", "27", "39", "66"], a: 1 },
+  { category: "Faith & religion", text: "The Psalms is the longest book of the Bible, with 150 chapters.", q: "Which is the longest book of the Bible by chapters?", options: ["Genesis", "Isaiah", "Psalms", "Revelation"], a: 2 },
+  { category: "Faith & religion", text: "The King James Version of the Bible was first published in 1611.", q: "When was the King James Bible first published?", options: ["1411", "1611", "1811", "1911"], a: 1 },
+  { category: "Politics & civics", text: "In a democracy, free and fair elections let citizens choose and replace their leaders peacefully.", q: "What lets citizens in a democracy replace leaders peacefully?", options: ["Free and fair elections", "Inheritance", "Military rule", "Lottery"], a: 0 },
+  { category: "Politics & civics", text: "A constitution is a country's highest set of laws, setting out how government works and people's rights.", q: "What is a constitution?", options: ["A tax form", "A country's highest set of laws", "A political party", "A court case"], a: 1 },
+  { category: "Society & culture", text: "Volunteering regularly is linked with better wellbeing and a stronger sense of purpose.", q: "Regular volunteering is linked with…", options: ["Worse sleep", "Better wellbeing and purpose", "Lower income", "Less free time only"], a: 1 },
+  { category: "Society & culture", text: "Over half of the world's people now live in towns and cities.", q: "Roughly what share of the world's people live in towns and cities?", options: ["About 10%", "About 25%", "Over half", "Almost all"], a: 2 },
+  { category: "World affairs", text: "The United Nations' Sustainable Development Goals are 17 shared goals, such as ending poverty, agreed in 2015 for 2030.", q: "How many Sustainable Development Goals did the UN agree in 2015?", options: ["7", "10", "17", "27"], a: 2 },
+  { category: "World affairs", text: "The African Union has 55 member states and is headquartered in Addis Ababa, Ethiopia.", q: "Where is the African Union headquartered?", options: ["Lagos", "Nairobi", "Addis Ababa", "Cairo"], a: 2 },
+  { category: "Thinking & wisdom", text: "The Pareto principle suggests that roughly 80% of results often come from about 20% of efforts.", q: "What does the Pareto principle suggest?", options: ["All tasks matter equally", "About 80% of results come from about 20% of efforts", "Work 80 hours a week", "Only 20% of people succeed"], a: 1 },
+  { category: "Thinking & wisdom", text: "Writing a goal down and reviewing it regularly makes you more likely to act on it than just thinking about it.", q: "What makes you more likely to act on a goal?", options: ["Keeping it secret in your head", "Writing it down and reviewing it", "Changing it daily", "Waiting for motivation"], a: 1 },
+  { category: "Thinking & wisdom", text: "The 'two-minute rule' says: if a task takes less than two minutes, do it now rather than adding it to a list.", q: "What does the two-minute rule say?", options: ["Rest every two minutes", "If it takes under two minutes, do it now", "Spend two minutes planning each day", "Only work two minutes at a time"], a: 1 },
+  { category: "Psychology", text: "Spaced repetition, reviewing material at growing intervals, helps memories last far longer than cramming.", q: "What helps memories last longer than cramming?", options: ["Spaced repetition", "Reading once very fast", "Studying only at night", "Highlighting everything"], a: 0 },
 ];
 
 export const CATEGORIES = Array.from(new Set([...LESSONS.map((l) => l.category), ...FACTS.map((f) => f.category)])) as Category[];
 
-function dayIndex(day: string) {
+/** This person's word of the day. Different people get different words on the same day. */
+export function wordFor(day: string, user: number) {
+  return WORDS[personalIndex(WORDS.length, day, user, 0)];
+}
+
+/** This person's lesson of the day. */
+export function lessonFor(day: string, user: number) {
+  return LESSONS[personalIndex(LESSONS.length, day, user, 5)];
+}
+
+/** Three "things you should know" from different parts of the list, chosen for this person today. */
+export function factsFor(day: string, user: number, n = 3) {
+  const groups = Math.max(1, Math.floor(FACTS.length / n));
+  const start = personalIndex(groups, day, user, 11) * n;
+  const step = Math.max(1, Math.floor(FACTS.length / n));
+  return Array.from({ length: n }, (_, i) => FACTS[(start + i * step) % FACTS.length]);
+}
+
+/** Words this person has already been shown up to and including today (most recent first), for vocabulary review. */
+export function wordsSoFar(day: string, user: number, count = 14) {
   const [y, m, d] = day.split("-").map(Number);
-  return Math.floor(Date.UTC(y, m - 1, d) / 86400000);
-}
-
-export function wordFor(day: string) {
-  return WORDS[dayIndex(day) % WORDS.length];
-}
-
-export function lessonFor(day: string) {
-  return LESSONS[dayIndex(day) % LESSONS.length];
-}
-
-/** Three "things you should know" from different categories each day. */
-export function factsFor(day: string, n = 3) {
-  const start = (dayIndex(day) * n) % FACTS.length;
-  return Array.from({ length: n }, (_, i) => FACTS[(start + i * 7) % FACTS.length]);
-}
-
-/** Words already shown up to and including today (most recent first), for vocabulary review. */
-export function wordsSoFar(day: string, count = 14) {
-  const i = dayIndex(day);
-  return Array.from({ length: Math.min(count, WORDS.length) }, (_, k) => WORDS[(((i - k) % WORDS.length) + WORDS.length) % WORDS.length]);
+  return Array.from({ length: Math.min(count, WORDS.length) }, (_, k) => {
+    const past = new Date(Date.UTC(y, m - 1, d - k)).toISOString().slice(0, 10);
+    return wordFor(past, user);
+  });
 }
 
 export type QuizItem = Question & { kind: "vocabulary" | "knowledge"; category: string };

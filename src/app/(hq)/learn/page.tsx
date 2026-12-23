@@ -15,9 +15,10 @@ function companionLink(ask: string, mode = "instructor") {
 
 export default async function Learn() {
   const day = await today();
-  const word = wordFor(day);
-  const lesson = lessonFor(day);
-  const facts = factsFor(day);
+  const me = await uid();
+  const word = wordFor(day, me);
+  const lesson = lessonFor(day, me);
+  const facts = factsFor(day, me);
   const all = allQuestions();
   const todaysQuiz: QuizItem[] = [
     ...all.filter((x) => x.kind === "vocabulary" && x.q.includes(`"${word.word}"`)),
@@ -27,9 +28,9 @@ export default async function Learn() {
   const [stats] = await q<{ n: number; avg: number | null; best: number | null; week: number }>(
     `SELECT count(*)::int AS n, round(avg(score * 100.0 / total))::int AS avg, max(round(score * 100.0 / total))::int AS best,
        count(*) FILTER (WHERE taken_at > now() - interval '7 days')::int AS week FROM quiz_results WHERE user_id = $1`,
-    [await uid()],
+    [me],
   );
-  const recentWords = wordsSoFar(day, 10).slice(1);
+  const recentWords = wordsSoFar(day, me, 10).slice(1);
 
   return (
     <div className="space-y-6">

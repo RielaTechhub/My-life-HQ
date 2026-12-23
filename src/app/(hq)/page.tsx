@@ -42,8 +42,8 @@ export default async function Today({ searchParams }: PageProps<"/">) {
   const next = steps.findIndex((s) => !s.done);
 
   const verse = verseFor(day);
-  const quote = quoteFor(day);
-  const word = wordFor(day);
+  const quote = quoteFor(day, u);
+  const word = wordFor(day, u);
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">

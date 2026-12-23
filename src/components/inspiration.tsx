@@ -66,8 +66,8 @@ export function VisionStrip({ vision }: { vision: string }) {
 }
 
 /** Quote of the day and the day's Bible verse with its meaning and a study question. */
-export function WordForToday({ day }: { day: string }) {
-  const quote = quoteFor(day);
+export function WordForToday({ day, user }: { day: string; user: number }) {
+  const quote = quoteFor(day, user);
   const verse = verseFor(day);
   const ask = `Lead me through a short Bible study on ${verse.ref} (${verse.read}): the context, what it means, and how I can apply it today. Ask me one reflection question at the end.`;
   return (
@@ -96,9 +96,9 @@ export function WordForToday({ day }: { day: string }) {
 }
 
 /** Word of the day and today's lesson title, linking to the Learn page. */
-export function LearnToday({ day }: { day: string }) {
-  const word = wordFor(day);
-  const lesson = lessonFor(day);
+export function LearnToday({ day, user }: { day: string; user: number }) {
+  const word = wordFor(day, user);
+  const lesson = lessonFor(day, user);
   return (
     <section className="card">
       <SectionTitle icon="❖" color="var(--tone-2)" aside={<Link href="/learn" className="text-sm font-semibold text-[var(--accent)] hover:underline">Open</Link>}>Learn today</SectionTitle>
