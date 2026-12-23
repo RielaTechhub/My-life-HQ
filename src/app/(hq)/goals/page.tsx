@@ -53,7 +53,7 @@ export default async function Goals({ searchParams }: PageProps<"/goals">) {
                     return (
                       <li key={g.id} className="py-3">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-medium">{g.title}</span>
+                          <Link href={`/goals/${g.id}`} className="font-medium hover:underline">{g.title}</Link>
                           <span className="chip capitalize">{g.horizon}</span>
                           {g.target_date && <span className="chip">by {prettyDate(g.target_date)}</span>}
                         </div>
@@ -65,6 +65,7 @@ export default async function Goals({ searchParams }: PageProps<"/goals">) {
                           </div>
                           {g.done_tasks}/{total} tasks done
                           <Link href={`/planner?pillar=${g.pillar}`} className="underline">Tasks</Link>
+                          <Link href={`/goals/${g.id}`} className="font-semibold text-[var(--accent)] underline">Guide and videos →</Link>
                         </div>
                         <details className="mt-2">
                           <summary className="cursor-pointer text-xs muted">Edit or change status</summary>
@@ -122,7 +123,7 @@ export default async function Goals({ searchParams }: PageProps<"/goals">) {
             <div><label className="label">Target date</label><input name="target_date" type="date" className="input" /></div>
             <button className="btn btn-primary w-full">Add goal</button>
           </form>
-          <p className="mt-3 text-xs muted">Tip: after adding a goal, create its first small task in the Planner and link it.</p>
+          <p className="mt-3 text-xs muted">Tip: after adding a goal, open it to get a step-by-step guide and a video watchlist.</p>
         </section>
       </div>
     </div>

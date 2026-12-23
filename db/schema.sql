@@ -15,3 +15,4 @@ ALTER TABLE goals ADD COLUMN IF NOT EXISTS vision text;
 -- 2026-12-18: learning studio quiz scores
 CREATE TABLE IF NOT EXISTS quiz_results (id serial PRIMARY KEY, kind text NOT NULL, score int NOT NULL, total int NOT NULL, taken_at timestamptz NOT NULL DEFAULT now());
 -- 2026-12-18: multi-user accounts, see db/migrations/2026-12-18-accounts.sql
+-- 2026-12-22: goal guides and YouTube watchlists, see db/migrations/2026-12-22-goal-guides.sql
